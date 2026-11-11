@@ -36,7 +36,7 @@ Local students researching historical places for homework should be considered a
 | ID | Requirement | Status |
 |---|---|---|
 | DR-01 | Help an adult plan a short visit to an unfamiliar city for a group that may include children. | Approved for discovery |
-| DR-02 | Prefer recommendations that balance what different people in the group may enjoy. | Approved as a differentiation hypothesis to investigate |
+| DR-02 | Show which group members or interests each place may suit, then suggest a feasible mix of places with reasons while leaving the final choice to the planner. | Approved for discovery; recommendation logic and mix remain to validate |
 | DR-03 | Help the planner choose important places and explain clearly why each is recommended for this group. | Approved as a differentiation hypothesis to investigate |
 | FR-01 | Account for the total time available when judging whether candidate stops can fit into a visit. | Approved for discovery |
 | FR-02 | Consider opening hours when judging whether candidate stops fit the planned visit. | Approved for discovery |
@@ -98,6 +98,7 @@ This is a hypothesis, not a verified uniqueness claim. An initial desk review fo
 - Which specific slice is small enough to validate before implementation?
 
 Do not begin a product-feature implementation until the MVP scope and its acceptance criteria have been explicitly agreed and recorded in the decision log.
+
 
 
 

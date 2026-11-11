@@ -29,6 +29,8 @@ Use this log for material product, project, and architecture decisions. Keep pro
 | D-013 | 2026-11-11 | Family recommendations | Collect children's age range(s) for family groups so activity recommendations can be age-appropriate. | Approved | Agreed discovery requirement; exact age bands and input details remain open. Prefer ranges unless more detail is justified. |
 | D-014 | 2026-11-11 | Family recommendations | Use familiar infant/child/teen labels as general guidance, while applying the age limits stated for each activity when available. | Approved | Avoid assuming one worldwide age cutoff. Exact labels and cutoffs remain open. |
 
+| D-015 | 2026-11-11 | Group recommendations | Show who each place may suit, then suggest a feasible mix with clear reasons while leaving the final choices to the planner. | Approved | Agreed discovery direction; exact balancing logic remains to validate. |
+
 ## Open questions to resolve
 
 - Does the selected discovery focus reflect the best first user and problem to validate?
@@ -37,6 +39,7 @@ Use this log for material product, project, and architecture decisions. Keep pro
 - What place-data sources are suitable and maintainable?
 - What measurable outcomes define success for the first release?
 - Should “Weekend Quest” remain the product name?
+
 
 
 
