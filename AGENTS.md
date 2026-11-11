@@ -31,7 +31,6 @@ use the editor.
 
 ## Project structure
 - `src/domain`: pure business logic/types, no React or I/O — keeps rules testable.
-- Initial planner contracts belong in a type-only domain module with explicit uncertainty states — keeps data provenance separate from UI and future calculation behavior.
 - `src/services`: all data access; UI reaches it only via hooks — keeps UI decoupled from data sources.
 - `src/features/<name>`: feature UI + hooks; `src/components` shared UI; `src/routes` thin pages — keeps routes minimal.
 - Styles are mobile-first: base classes target phones, `md:`/`lg:` add larger layouts.
