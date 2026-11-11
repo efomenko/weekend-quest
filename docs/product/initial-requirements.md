@@ -50,14 +50,14 @@ Local students researching historical places for homework should be considered a
 
 ### Group setup and recommendation explanations
 
-The agreed discovery direction is to use familiar traveler-type presets as a quick start—solo, couple, family with children, or friends/group—then allow optional shared-interest choices. For families, the planner should collect child age range(s) so activity recommendations can fit the children better.
+The agreed discovery direction is to use familiar traveler-type presets as a quick start—solo, couple, family with children, or friends/group—then allow optional shared-interest choices. For families, collect each child age in years so activity recommendations can fit the children better. The interface can use familiar labels such as infant, child, and teen as general guidance.
 
 A recommendation should keep these two explanations distinct:
 
 - **Why the place matters:** for example, a well-known landmark or a historically significant site.
 - **Why this group may enjoy it:** for example, an activity suitable for the selected child age ranges or aligned with the group's interests.
 
-Broad age bands are the current design proposal; exact bands, multiple children with different ages, and whether any more detailed information is needed remain open. Prefer age ranges over exact dates of birth unless a validated need requires more detail.
+Familiar labels such as infant, child, and teen are a starting guide, not a universal age standard. Exact category cutoffs vary by provider and attraction, so use the stated age limits and suitability guidance for each activity when available. Do not collect names or dates of birth for this purpose. The precise labels, age cutoffs, and handling of multiple children with different ages remain open.
 ## 4. Illustrative example
 
 A planner says they have six hours in an unfamiliar city and are travelling with children. A useful planning experience might help them compare a landmark, a museum, and an outdoor activity; explain which options suit the group and why; and show how opening hours, ticket costs, visit durations, and travel between stops affect feasibility.
@@ -98,5 +98,6 @@ This is a hypothesis, not a verified uniqueness claim. An initial desk review fo
 - Which specific slice is small enough to validate before implementation?
 
 Do not begin a product-feature implementation until the MVP scope and its acceptance criteria have been explicitly agreed and recorded in the decision log.
+
 
 
