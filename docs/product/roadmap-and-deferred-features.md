@@ -30,7 +30,8 @@ Keep ideas that are important but intentionally outside the first single-day Sof
 | L-009 | In-app turn-by-turn navigation. | Deferred — agreed | Initial direction is to hand off directions to a map app. |
 | L-010 | Expanded traveler profiles beyond the family-with-children validation focus, including solo travelers, couples, and friend groups. | Candidate — not approved for first slice | Revisit after the family scenario has been tested. |
 | L-011 | Wider seasonal-event coverage across cities and event sources. | Candidate — not approved for first slice | The initial dataset may include relevant date-matched events; expand only after validating data availability and user value. |
-| L-012 | Manual visited/postponed tracking within the saved-trip experience. | Open sequencing decision | The product need is agreed. Decide whether to include this in the first planning slice or add it after itinerary usefulness is validated. |
+| L-012 | Manual visited/postponed tracking within the saved-trip experience. | Deferred — agreed | Add after the itinerary-planning experience has been validated; begin with manual status changes saved on the current device. |
+| L-013 | Achievements, scoring, and traveler levels, potentially with different features unlocked at paid tiers or levels. | Candidate — not approved | Evaluate user value, fair progression, and fit with the future commercial plan before defining scoring, rewards, paywalls, or pricing. |
 
 ## Future commercial planning workstream
 
@@ -41,7 +42,7 @@ At a future planning checkpoint selected by the product owner, prepare a busines
 - Target customer and user segments, including who benefits and who might pay.
 - Market and competitor landscape, with evidence and assumptions separated.
 - Differentiated value proposition and validation evidence.
-- Potential business-model and monetization options, without presuming subscriptions, advertising, commissions, or paid features.
+- Potential business-model and monetization options, including (but not presuming) subscriptions, advertising, commissions, paid features, and the proposed achievement/level-unlock idea.
 - Data-provider and licensing costs, hosting, support, and ongoing content-maintenance costs.
 - Distribution, partnerships, customer acquisition, and launch options.
 - Risks, financial assumptions, and practical go/no-go criteria.
@@ -56,4 +57,5 @@ After testing the single-day Sofia scenario:
 2. Reassess each item above and its status.
 3. Promote an item into the active roadmap only after scope, evidence, dependencies, and acceptance criteria are agreed.
 4. Create GitHub issues manually for approved follow-up work, following the project decision log.
+
 

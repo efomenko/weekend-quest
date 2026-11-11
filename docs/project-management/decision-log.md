@@ -66,6 +66,8 @@ Use this log for material product, project, and architecture decisions. Keep pro
 | D-047 | 2026-11-11 | Product validation | Evaluate the experience with a real or realistic six-hour Sofia visit for the family. | Approved | Review group fit, timing, costs, and missing or uncertain information. |
 | D-048 | 2026-11-11 | Product planning | Maintain a roadmap/deferred-features register so later ideas remain visible without becoming MVP commitments. | Approved | Keep agreed later items distinct from unapproved candidates and open sequencing decisions. |
 | D-049 | 2026-11-11 | Commercial planning | Consider a commercial approach and prepare a business plan as future work. | Approved | User requested future work; timing, evidence requirements, and business model remain open. |
+| D-050 | 2026-11-11 | Visit tracking sequence | Add manual visited/postponed tracking after validating the itinerary-planning experience; begin with current-device saving. | Approved | Agreed sequencing recommendation; no account, background tracking, or cross-device sync in this follow-up. |
+| D-051 | 2026-11-11 | Commercial/product idea | Explore achievements, scoring, traveler levels, and possible feature unlocks in a paid version. | Proposal | User-raised idea; progression design, benefits, paid access, and commercial viability are undecided. See roadmap register L-013. |
 ## Open questions to resolve
 
 - Does the selected discovery focus reflect the best first user and problem to validate?
@@ -74,6 +76,7 @@ Use this log for material product, project, and architecture decisions. Keep pro
 - What place-data sources are suitable and maintainable?
 - What measurable outcomes define success for the first release?
 - Should “Weekend Quest” remain the product name?
+
 
 
 
