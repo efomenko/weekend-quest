@@ -62,7 +62,7 @@ Targets, measurement methods, and privacy expectations remain open.
 
 ## 8. Open questions
 
-1. Who is the first target user, and what situation are they in when they need the product?
+1. Does the selected discovery focus reflect the best first user and problem to validate, and what evidence supports it?
 2. Which user problem should the first release solve?
 3. Is city exploration the right MVP focus, or should another experience area come first?
 4. Which initial city or geography should be used to validate the experience?
@@ -73,3 +73,4 @@ Targets, measurement methods, and privacy expectations remain open.
 ## 9. Lovable build guidance
 
 Use Lovable to implement one small, reviewable user outcome at a time. Before asking it to build a feature, state the user, goal, acceptance criteria, and relevant constraints. Ask it to inspect existing code before changing files, keep business logic and data access outside UI components, and summarize the files changed. Review the result before moving to the next task; keep the approved scope and decisions in these GitHub documents.
+

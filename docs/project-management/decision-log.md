@@ -1,6 +1,6 @@
 # Product and project decision log
 
-Use this log for material product, project, and architecture decisions. Keep proposals and assumptions visibly separate from approved decisions. Add new entries at the top. Update a proposal to Approved only after the user explicitly agrees.
+Use this log for material product, project, and architecture decisions. Keep proposals and assumptions visibly separate from approved decisions. Add new entries in chronological order at the bottom. Update a proposal to Approved only after the user explicitly agrees.
 
 ## Status definitions
 
@@ -21,11 +21,17 @@ Use this log for material product, project, and architecture decisions. Keep pro
 | D-006 | 2026-11-11 | Delivery | Use GitHub as the source of truth for code and project documentation; use Lovable as the primary build environment. | Approved | User-established working preference. Keep Lovable changes synchronized with GitHub and review changes before proceeding. |
 | D-007 | 2026-11-11 | Project management | Create GitHub issues and dependencies manually, and implement one task at a time with review checkpoints. | Approved | User preference for guided, sequential delivery. |
 
+| D-008 | 2026-11-11 | Product discovery | Use an adult planning a short visit to an unfamiliar city for a group that may include children as the first discovery scenario. | Approved | Agreed discovery focus; does not approve an MVP or exclude other future users. See `docs/product/initial-requirements.md`. |
+| D-009 | 2026-11-11 | Differentiation | Investigate balancing recommendations for different group members and explaining why each recommended place is important or suitable. | Approved | Agreed priorities for validation, not a claim that these capabilities are unique to Weekend Quest. |
+| D-010 | 2026-11-11 | Itinerary feasibility | Consider total available time, opening hours, ticket costs, and travel time between stops when exploring a realistic itinerary. | Approved | Agreed discovery constraints; details such as travel mode and budget roll-up remain open. |
+| D-011 | 2026-11-11 | Product sequencing | Treat student research of local historical places as a separate, later product milestone. | Approved | Keep this educational use case separate from the first trip-planning discovery scope. |
 ## Open questions to resolve
 
-- Who is the first target user, and what specific problem should be solved first?
+- Does the selected discovery focus reflect the best first user and problem to validate?
 - Should city exploration be the MVP focus? What evidence or test will decide?
 - Which initial location should be used for validation?
 - What place-data sources are suitable and maintainable?
 - What measurable outcomes define success for the first release?
 - Should “Weekend Quest” remain the product name?
+
+
