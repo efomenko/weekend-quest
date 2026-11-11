@@ -1,6 +1,6 @@
 # First Validation Slice Proposal — One-Day Family Plan in Sofia
 
-**Status:** Proposal for product-owner approval; not an approved MVP specification  
+**Status:** Approved first validation slice; implementation tasks still require their own review checkpoints  
 **Last updated:** 2026-11-11  
 **Related documents:** [Initial Requirements](initial-requirements.md), [Roadmap and Deferred Features](roadmap-and-deferred-features.md), [Decision Log](../project-management/decision-log.md)
 
@@ -77,3 +77,4 @@ Do not set numerical success targets until a baseline has been observed.
 - The source and test-data assumptions for Sofia are recorded.
 - Dependencies and acceptance criteria are split into small GitHub issues, created manually by the product owner.
 - Product-feature implementation starts only after this proposal is approved.
+

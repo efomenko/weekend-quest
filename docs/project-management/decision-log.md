@@ -68,7 +68,7 @@ Use this log for material product, project, and architecture decisions. Keep pro
 | D-049 | 2026-11-11 | Commercial planning | Consider a commercial approach and prepare a business plan as future work. | Approved | User requested future work; timing, evidence requirements, and business model remain open. |
 | D-050 | 2026-11-11 | Visit tracking sequence | Add manual visited/postponed tracking after validating the itinerary-planning experience; begin with current-device saving. | Approved | Agreed sequencing recommendation; no account, background tracking, or cross-device sync in this follow-up. |
 | D-051 | 2026-11-11 | Commercial/product idea | Explore achievements, scoring, traveler levels, and possible feature unlocks in a paid version. | Proposal | User-raised idea; progression design, benefits, paid access, and commercial viability are undecided. See roadmap register L-013. |
-| D-052 | 2026-11-11 | MVP scope | Consider the proposed one-day family-planning validation in Sofia as the first product slice. | Proposal | The included and excluded scope is documented in `docs/product/first-validation-slice-proposal.md`; await explicit product-owner approval before implementation. |
+| D-052 | 2026-11-11 | MVP scope | Approve the one-day family-planning validation in Sofia as the first product slice. | Approved | Scope is documented in `docs/product/first-validation-slice-proposal.md`; implementation proceeds as small, reviewed tasks. |
 
 ## Open questions to resolve
 
@@ -78,6 +78,7 @@ Use this log for material product, project, and architecture decisions. Keep pro
 - What place-data sources are suitable and maintainable?
 - What measurable outcomes define success for the first release?
 - Should “Weekend Quest” remain the product name?
+
 
 
 
