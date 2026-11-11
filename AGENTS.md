@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project structure
+- `src/domain`: pure business logic/types, no React or I/O — keeps rules testable.
+- `src/services`: all data access; UI reaches it only via hooks — keeps UI decoupled from data sources.
+- `src/features/<name>`: feature UI + hooks; `src/components` shared UI; `src/routes` thin pages — keeps routes minimal.
+- Styles are mobile-first: base classes target phones, `md:`/`lg:` add larger layouts.
