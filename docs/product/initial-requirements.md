@@ -42,11 +42,22 @@ Local students researching historical places for homework should be considered a
 | FR-02 | Consider opening hours when judging whether candidate stops fit the planned visit. | Approved for discovery |
 | FR-03 | Show or account for ticket costs when helping the planner compare candidate stops. | Approved for discovery |
 | FR-04 | Consider travel time between stops; a plan should not treat map distance alone as sufficient evidence that it is practical. | Approved for discovery |
-| FR-05 | Consider group profile and interests when explaining recommendations. Candidate profiles include family with children, couples, and history-focused travelers. | Proposal; specific profiles and rules need validation |
-| FR-06 | Consider well-known landmarks, child-suitable activities, highly rated places, romantic places, and historically significant places as possible recommendation signals for different group profiles. | Proposal; do not assume all signals belong in the first release |
-| FR-07 | Consider place descriptions, visit duration, opening hours, entrance fees, and ratings/reviews as information that may support place comparison. | Proposal; prioritize after the first user need is confirmed |
-| FR-08 | Consider destination exploration, nearby discovery, and route-based journey planning as possible product areas. | Proposal; the first release scope is still open |
+| FR-05 | Offer a simple traveler-type starting point—solo, couple, family with children, or friends/group—with optional shared-interest selection. | Approved for discovery; categories and interaction details remain open |
+| FR-06 | For a family with children, collect child age range(s) so activities can be recommended appropriately. | Approved for discovery; exact age bands and input details remain open |
+| FR-07 | Consider well-known landmarks, child-suitable activities, highly rated places, romantic places, and historically significant places as possible recommendation signals for different group profiles. | Proposal; do not assume all signals belong in the first release |
+| FR-08 | Consider place descriptions, visit duration, opening hours, entrance fees, and ratings/reviews as information that may support place comparison. | Proposal; prioritize after the first user need is confirmed |
+| FR-09 | Consider destination exploration, nearby discovery, and route-based journey planning as possible product areas. | Proposal; the first release scope is still open |
 
+### Group setup and recommendation explanations
+
+The agreed discovery direction is to use familiar traveler-type presets as a quick start—solo, couple, family with children, or friends/group—then allow optional shared-interest choices. For families, the planner should collect child age range(s) so activity recommendations can fit the children better.
+
+A recommendation should keep these two explanations distinct:
+
+- **Why the place matters:** for example, a well-known landmark or a historically significant site.
+- **Why this group may enjoy it:** for example, an activity suitable for the selected child age ranges or aligned with the group's interests.
+
+Broad age bands are the current design proposal; exact bands, multiple children with different ages, and whether any more detailed information is needed remain open. Prefer age ranges over exact dates of birth unless a validated need requires more detail.
 ## 4. Illustrative example
 
 A planner says they have six hours in an unfamiliar city and are travelling with children. A useful planning experience might help them compare a landmark, a museum, and an outdoor activity; explain which options suit the group and why; and show how opening hours, ticket costs, visit durations, and travel between stops affect feasibility.
@@ -87,3 +98,5 @@ This is a hypothesis, not a verified uniqueness claim. An initial desk review fo
 - Which specific slice is small enough to validate before implementation?
 
 Do not begin a product-feature implementation until the MVP scope and its acceptance criteria have been explicitly agreed and recorded in the decision log.
+
+

@@ -25,6 +25,8 @@ Use this log for material product, project, and architecture decisions. Keep pro
 | D-009 | 2026-11-11 | Differentiation | Investigate balancing recommendations for different group members and explaining why each recommended place is important or suitable. | Approved | Agreed priorities for validation, not a claim that these capabilities are unique to Weekend Quest. |
 | D-010 | 2026-11-11 | Itinerary feasibility | Consider total available time, opening hours, ticket costs, and travel time between stops when exploring a realistic itinerary. | Approved | Agreed discovery constraints; details such as travel mode and budget roll-up remain open. |
 | D-011 | 2026-11-11 | Product sequencing | Treat student research of local historical places as a separate, later product milestone. | Approved | Keep this educational use case separate from the first trip-planning discovery scope. |
+| D-012 | 2026-11-11 | Group personalization | Investigate familiar traveler-type presets (solo, couple, family with children, friends/group) with optional shared-interest selection. | Approved | Agreed direction for discovery; detailed interaction and categories remain open. |
+| D-013 | 2026-11-11 | Family recommendations | Collect children's age range(s) for family groups so activity recommendations can be age-appropriate. | Approved | Agreed discovery requirement; exact age bands and input details remain open. Prefer ranges unless more detail is justified. |
 ## Open questions to resolve
 
 - Does the selected discovery focus reflect the best first user and problem to validate?
@@ -33,5 +35,6 @@ Use this log for material product, project, and architecture decisions. Keep pro
 - What place-data sources are suitable and maintainable?
 - What measurable outcomes define success for the first release?
 - Should “Weekend Quest” remain the product name?
+
 
 
