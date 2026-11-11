@@ -23,10 +23,13 @@ export type SourceReference =
   | (SourceLink & { status: "unverified"; lastCheckedDate: CalendarDate | null })
   | { status: "missing"; label: string; url: null; lastCheckedDate: null };
 
-/** Unverified values remain visible; missing information has no value. */
+/**
+ * Unverified values remain visible; missing information has no value.
+ * Source availability and fact verification are distinct: a missing fact may have a known source.
+ */
 export type SourcedInformation<T> =
   | { status: "verified"; value: T; source: Extract<SourceReference, { status: "verified" }> }
-  | { status: "unverified"; value: T; source: SourceReference }
+  | { status: "unverified"; value: T; source: Extract<SourceReference, { status: "verified" | "unverified" }> }
   | { status: "missing"; value: null; source: SourceReference };
 
 export interface Coordinates {
