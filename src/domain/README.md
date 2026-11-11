@@ -7,9 +7,18 @@ Pure business logic and types. No React, no I/O. Easy to unit-test.
 and itinerary results for GitHub issue #5. It exports types only: no validation,
 scheduling, cost calculation, fetching, storage, or sample venue facts.
 
-- Dates use destination-local `YYYY-MM-DD` strings; clock times use `HH:mm`.
-  The trip carries the destination's time-zone identifier. These aliases document
-  formats but do not validate them.
+- Trip, itinerary, and opening-exception dates (`LocalDate`) are destination-local
+  `YYYY-MM-DD` dates; clock times use destination-local `HH:mm`. The trip carries
+  the destination's time-zone identifier.
+- Source check dates (`CalendarDate`) are `YYYY-MM-DD` calendar dates recording
+  when a source was checked; they are not destination-local by definition.
+  These aliases document formats but do not validate them.
+- Place names, descriptions, addresses, and trip-point labels are localized.
+- Importance has a localized rationale plus explicit signals (well-known
+  landmark, historically significant), kept separate from family suitability.
+- Ratings are source-backed summaries with value, scale, optional review count,
+  and optional localized themes. No provider or "highly rated" threshold is set.
+- Warnings carry a stable code alongside the localized message.
 - Text has Bulgarian and English versions. Interest IDs remain open strings;
   the types do not invent an interest catalogue.
 - `SourcedInformation` distinguishes verified, unverified, and missing facts.
@@ -28,7 +37,7 @@ scheduling, cost calculation, fetching, storage, or sample venue facts.
   whose duration is unknown. Feasibility can explicitly remain unknown.
 
 Still needed before later implementation: sample visit date and starting point,
-endpoint defaults, map provider/handoff, Sofia fact and route sources, source
+endpoint defaults, pins and breaks (planned for later issues), rating provider, map provider/handoff, Sofia fact and route sources, source
 freshness/conflict rules, interests, venue-specific age and ticket conditions,
 and rules for cost aggregation, feasibility, and break suggestions. None are
 selected by these types.

@@ -1,6 +1,9 @@
 /** Destination-local calendar date (YYYY-MM-DD), not a UTC timestamp. */
 export type LocalDate = string;
 
+/** Calendar date (YYYY-MM-DD) recorded when a source was checked; not destination-local by definition. */
+export type CalendarDate = string;
+
 /** Destination-local clock time (HH:mm). */
 export type LocalTime = string;
 
@@ -16,8 +19,8 @@ export interface SourceLink {
 }
 
 export type SourceReference =
-  | (SourceLink & { status: "verified"; lastCheckedDate: LocalDate })
-  | (SourceLink & { status: "unverified"; lastCheckedDate: LocalDate | null })
+  | (SourceLink & { status: "verified"; lastCheckedDate: CalendarDate })
+  | (SourceLink & { status: "unverified"; lastCheckedDate: CalendarDate | null })
   | { status: "missing"; label: string; url: null; lastCheckedDate: null };
 
 /** Unverified values remain visible; missing information has no value. */
@@ -32,7 +35,7 @@ export interface Coordinates {
 }
 
 export interface TripPoint {
-  label: string;
+  label: LocalizedText;
   coordinates: Coordinates;
   placeId?: PlaceId;
 }
@@ -50,7 +53,6 @@ export interface Trip {
   /** Ages in whole years, not names, birth dates, or universal age bands. */
   childAgesYears: number[];
   selectedInterests: InterestId[];
-  pinnedPlaceIds: PlaceId[];
 }
 
 export type Weekday =
@@ -113,10 +115,33 @@ export interface PlaceSuitability {
   ageGuidance: VenueAgeGuidance[];
 }
 
+/** Importance signals; separate from family suitability and not derived from ratings. */
+export type ImportanceSignal = "well-known-landmark" | "historically-significant";
+
+export interface PlaceImportance {
+  rationale: LocalizedText;
+  signals: ImportanceSignal[];
+}
+
+export interface RatingScale {
+  minimum: number;
+  maximum: number;
+}
+
+/** Provider-neutral rating summary; no provider or "highly rated" threshold is implied. */
+export interface RatingSummary {
+  value: number;
+  scale: RatingScale;
+  /** Null when the source does not state a review count. */
+  reviewCount: number | null;
+  reviewThemes?: LocalizedText[];
+}
+
 export interface Place {
   id: PlaceId;
   name: LocalizedText;
   description: LocalizedText;
+  address: LocalizedText;
   location: Coordinates;
   visitDurationMinutes: SourcedInformation<number>;
   openingHours: SourcedInformation<OpeningHours>;
@@ -124,7 +149,8 @@ export interface Place {
   prices: SourcedInformation<AdmissionOption[]>;
   suitability: SourcedInformation<PlaceSuitability>;
   /** Kept separate from suitability; no importance score or rating threshold is imposed. */
-  importance: SourcedInformation<LocalizedText>;
+  importance: SourcedInformation<PlaceImportance>;
+  rating: SourcedInformation<RatingSummary>;
 }
 
 export interface RouteEstimate {
@@ -143,7 +169,16 @@ export interface ItineraryTiming {
 
 export type Feasibility = "feasible" | "infeasible" | "unknown";
 
+/** Stable warning identifiers, so UI never interprets message text. */
+export type ItineraryWarningCode =
+  | "time-window-exceeded"
+  | "opening-hours-conflict"
+  | "long-travel-leg"
+  | "unverified-information"
+  | "missing-information";
+
 export interface ItineraryWarning {
+  code: ItineraryWarningCode;
   message: LocalizedText;
   relatedStopIds: string[];
   relatedPlaceIds: PlaceId[];
@@ -155,8 +190,9 @@ export type CostEstimate =
   | { status: "partial"; totals: Money[]; isPartial: true }
   | { status: "unknown"; totals: null; isPartial: true };
 
-export interface ItineraryStopDetails {
+export interface ItineraryStop {
   id: string;
+  placeId: PlaceId;
   timing: ItineraryTiming;
   visitDurationMinutes: number;
   /** Null means no incoming leg, not an unknown travel duration. */
@@ -165,12 +201,6 @@ export interface ItineraryStopDetails {
   feasibility: Feasibility;
   warnings: ItineraryWarning[];
 }
-
-export type ItineraryStop = ItineraryStopDetails &
-  (
-    | { kind: "place"; placeId: PlaceId }
-    | { kind: "break"; breakType: "meal" | "rest" }
-  );
 
 export interface Itinerary {
   trip: Trip;
