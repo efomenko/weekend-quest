@@ -64,6 +64,8 @@ Use this log for material product, project, and architecture decisions. Keep pro
 | D-045 | 2026-11-11 | Validation data | Start with a small, carefully checked set of Sofia places and seasonal activities before considering broad live-data integrations. | Approved | Agreed validation approach; exact places and later providers remain open. |
 | D-046 | 2026-11-11 | Visit-history storage | Save visited and postponed places on the current device initially; defer sign-in and cross-device sync. | Approved | Agreed first-validation scope; storage method remains a technical decision. |
 | D-047 | 2026-11-11 | Product validation | Evaluate the experience with a real or realistic six-hour Sofia visit for the family. | Approved | Review group fit, timing, costs, and missing or uncertain information. |
+| D-048 | 2026-11-11 | Product planning | Maintain a roadmap/deferred-features register so later ideas remain visible without becoming MVP commitments. | Approved | Keep agreed later items distinct from unapproved candidates and open sequencing decisions. |
+| D-049 | 2026-11-11 | Commercial planning | Consider a commercial approach and prepare a business plan as future work. | Approved | User requested future work; timing, evidence requirements, and business model remain open. |
 ## Open questions to resolve
 
 - Does the selected discovery focus reflect the best first user and problem to validate?
@@ -72,6 +74,8 @@ Use this log for material product, project, and architecture decisions. Keep pro
 - What place-data sources are suitable and maintainable?
 - What measurable outcomes define success for the first release?
 - Should “Weekend Quest” remain the product name?
+
+
 
 
 

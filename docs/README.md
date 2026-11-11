@@ -6,6 +6,7 @@ This folder is the home for product, project-management, and architecture docume
 
 - `product/vision-and-strategy.md` — product purpose, target users, product direction, and current scope hypotheses.
 - `product/initial-requirements.md` — discovery scenario, requirements hypotheses, differentiation priorities, and open questions.
+- `product/roadmap-and-deferred-features.md` — later capabilities, deferred ideas, and the future commercial-planning workstream.
 - `project-management/decision-log.md` — decisions, proposals, assumptions, and open questions with status and rationale.
 - `architecture/` — solution architecture, technical principles, and architecture decision records as they are approved.
 
@@ -16,4 +17,5 @@ This folder is the home for product, project-management, and architecture docume
 - Keep the app responsive and mobile-first. Initial platform direction is a Progressive Web App (PWA); consider native iOS/Android only if later evidence justifies it.
 - Keep business logic and data access separate from UI code.
 - Update documentation through GitHub commits so it remains reviewable alongside code changes.
+
 
