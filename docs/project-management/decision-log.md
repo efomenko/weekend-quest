@@ -19,7 +19,7 @@ Use this log for material product, project, and architecture decisions. Keep pro
 | D-004 | 2026-11-11 | Product scope | Start the MVP with city exploration, including mapped points of interest and practical visit information. | Proposal | Suggested first focus, not approved. Confirm target users, problem, geography, and validation approach before treating it as committed scope. |
 | D-005 | 2026-11-11 | Product concept | Explore three possible experience areas: destination exploration, nearby discovery, and route-based journey planning. | Proposal | Candidate product directions only. Determine which user need to validate first; do not assume all belong in the MVP. |
 | D-006 | 2026-11-11 | Delivery | Use GitHub as the source of truth for code and project documentation; use Lovable as the primary build environment. | Approved | User-established working preference. Keep Lovable changes synchronized with GitHub and review changes before proceeding. |
-| D-007 | 2026-11-11 | Project management | Create GitHub issues and dependencies manually, and implement one task at a time with review checkpoints. | Approved | User preference for guided, sequential delivery. |
+| D-007 | 2026-11-11 | Project management | The user creates or updates GitHub issues and dependencies manually; prepare copy-ready task titles, descriptions, milestones, labels, dependencies, and timing. Implement one task at a time with review checkpoints. | Approved | User preference for guided, sequential delivery. |
 
 | D-008 | 2026-11-11 | Product discovery | Use an adult planning a short visit to an unfamiliar city for a group that may include children as the first discovery scenario. | Approved | Agreed discovery focus; does not approve an MVP or exclude other future users. See `docs/product/initial-requirements.md`. |
 | D-009 | 2026-11-11 | Differentiation | Investigate balancing recommendations for different group members and explaining why each recommended place is important or suitable. | Approved | Agreed priorities for validation, not a claim that these capabilities are unique to Weekend Quest. |
@@ -78,6 +78,7 @@ Use this log for material product, project, and architecture decisions. Keep pro
 - What place-data sources are suitable and maintainable?
 - What measurable outcomes define success for the first release?
 - Should “Weekend Quest” remain the product name?
+
 
 
 

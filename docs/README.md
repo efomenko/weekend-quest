@@ -15,9 +15,11 @@ This folder is the home for product, project-management, and architecture docume
 
 - Mark items as **Approved**, **Proposal**, **Assumption**, or **Open question**. Do not present a proposal as an approved decision.
 - Record material product, delivery, and technical decisions in the decision log.
+- The user creates or updates GitHub issues manually; prepare copy-ready task details and dependencies before each task is added or changed.
 - Keep the app responsive and mobile-first. Initial platform direction is a Progressive Web App (PWA); consider native iOS/Android only if later evidence justifies it.
 - Keep business logic and data access separate from UI code.
 - Update documentation through GitHub commits so it remains reviewable alongside code changes.
+
 
 
 
