@@ -73,7 +73,7 @@ def csa(a,b,dep):
                     if ar+m<arr[s2]:arr[s2]=ar+m
                 if ts in acc[b]:best=min(best,ar+acc[b][ts])
     return (best-dep)/60 if best<1e18 else None
-legs=[('largo','alexander-nevsky-cathedral'),('alexander-nevsky-cathedral','borisova-gradina'),('borisova-gradina','muzeiko'),('muzeiko','earth-and-man-museum'),('earth-and-man-museum','largo')]
+legs=[('largo','alexander-nevsky-cathedral'),('alexander-nevsky-cathedral','muzeiko'),('muzeiko','national-history-museum'),('national-history-museum','largo')]
 for k in P:
     if k!='largo':legs+= [('largo',k),(k,'largo')]
 seen=set();out=[]
