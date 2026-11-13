@@ -153,7 +153,7 @@ export const nationalHistoryMuseum: Place = {
   address: { en: "16 Vitoshko Lale St, Sofia", bg: "ул. „Витошко лале“ 16, София" },
   location: { latitude: 42.655156, longitude: 23.27091 },
   visitDurationMinutes: missing(sources.historyMuseum),
-  // Winter hours; ticket office closes at 17:15.
+  // Official: Monday–Sunday; winter (1 Oct–31 Mar) 09:30–18:00, ticket office until 17:15.
   openingHours: verified(everyDay(open("09:30", "18:00")), sources.historyMuseum),
   prices: verified(
     [

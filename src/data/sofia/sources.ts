@@ -3,6 +3,9 @@ import type { SourceReference } from "@/domain/trip-planner";
 /** Date on which the listed source facts were checked. */
 export const CHECKED_ON = "2026-11-11";
 
+/** Date the transit and walking data were downloaded and routes calculated. */
+export const ROUTES_CHECKED_ON = "2026-11-13";
+
 const verified = (label: string, url: string): Extract<SourceReference, { status: "verified" }> => ({
   status: "verified",
   label,
@@ -36,12 +39,22 @@ export const sources = {
     "Visit Sofia – Borisova Gradina",
     "https://visitsofia.bg/bg/cityinfrastructure/%D0%BA%D0%B0%D0%BA%D0%B2%D0%BE-%D0%B4%D0%B0-%D0%BF%D0%BE%D1%81%D0%B5%D1%82%D1%8F/%D0%B7%D0%B5%D0%BB%D0%B5%D0%BD%D0%B0-%D1%81%D0%BE%D1%84%D0%B8%D1%8F/borisova-gradina-garden",
   ),
+  /** Feed version 1.1 (valid 2026-11-13 to 2027-11-13), downloaded 2026-11-13. */
   sofiaGtfs: {
-    status: "unverified",
-    label: "Sofia Urban Mobility Center GTFS (CC BY 4.0)",
-    url: "https://www.sofia.bg/bg/w/6679634",
-    lastCheckedDate: null,
-  } satisfies SourceReference,
+    ...verified(
+      "Sofia Urban Mobility Center GTFS, CC BY 4.0 (travel times derived by Weekend Quest)",
+      "https://gtfs.sofiatraffic.bg/api/v1/static",
+    ),
+    lastCheckedDate: ROUTES_CHECKED_ON,
+  },
+  /** OSM footpaths via Overpass API, downloaded 2026-11-13; ODbL allows storing derived results. */
+  osmWalking: {
+    ...verified(
+      "© OpenStreetMap contributors, ODbL (walking times derived by Weekend Quest)",
+      "https://www.openstreetmap.org/copyright",
+    ),
+    lastCheckedDate: ROUTES_CHECKED_ON,
+  },
 };
 
 /** A fact with no available source. */

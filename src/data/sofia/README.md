@@ -9,20 +9,34 @@ Curated, static data for the first validation slice. Uses the types in
 - `sources.ts` – source links; facts were checked on 2026-11-11.
 
 ## Routes
-No route duration is filled in. Public transport must come only from the Sofia
-Urban Mobility Center GTFS data (https://www.sofia.bg/bg/w/6679634), licensed
-CC BY 4.0. Required attribution: "Contains data from Sofia Urban Mobility Center,
-licensed under CC BY 4.0"; any derived estimate must say it was calculated from
-that data. Walking needs an OSM-based router whose terms allow storing results
-("© OpenStreetMap contributors", ODbL). Neither has been computed, so all legs are
-`missing` rather than guessed.
+`sample-itinerary.ts` proposes the order Largo → Alexander Nevsky → Borisova
+Gradina → Muzeiko → Earth and Man → Largo. `routes.ts` holds every leg of that
+order plus Largo ↔ each place, for public transport and walking. All values are
+our own derived estimates, so they are marked `unverified`. No Google results used.
+
+- **Public transport:** median door-to-door minutes over departures every 15 min,
+  10:00–15:45 on 2026-11-21, including walking to and from stops (up to 1 km) and
+  feed transfers. Data: Sofia Urban Mobility Center GTFS, feed 1.1, downloaded
+  2026-11-13 from https://gtfs.sofiatraffic.bg/api/v1/static. Reuse terms:
+  https://www.sofia.bg/bg/w/6679634 (CC BY 4.0). Attribution: "Contains public
+  transport data from Sofia Urban Mobility Center, licensed under CC BY 4.0
+  (https://creativecommons.org/licenses/by/4.0/). Travel times were calculated
+  by Weekend Quest and are not official." The feed was not changed.
+- **Walking:** shortest path on OpenStreetMap footways (Overpass API, downloaded
+  2026-11-13) at an assumed 4.5 km/h, which isn't checked against families with children. Attribution: "© OpenStreetMap
+  contributors, ODbL (https://www.openstreetmap.org/copyright)". ODbL allows
+  storing derived results with attribution.
+- Reproduce with `tools/route_calc.py` (Python standard library).
+- Delays, live disruptions, and accessibility aren't modelled. The National History Museum point snaps
+  210 m to the nearest connected footpath, so its legs are less precise.
 
 ## Missing or unverified
 - Ratings: missing for all places.
 - Alexander Nevsky: price, visit duration, suitability missing; importance unverified (our summary).
 - Earth and Man: visit duration, suitability, importance missing. €7.60 family ticket kept, eligibility unconfirmed; no group total.
 - Muzeiko: regular ticket price missing (voucher price not used); 180 min is our unverified midpoint of the venue's 2–4 h; importance missing.
-- National History Museum: visit duration, child-ticket amounts, suitability missing; importance unverified. Weekday pattern of winter hours assumed daily as published.
+- National History Museum: visit duration, child-ticket amounts, suitability missing; importance unverified. Winter hours are officially Monday–Sunday.
 - Boyana Church: visit duration, child ticket price, suitability missing; importance unverified. 10-minute limit is time inside the church.
 - Borisova Gradina: hours, price, visit duration, suitability, importance missing.
+- Routes: no leg is missing; all are unverified derived estimates. Legs between non-itinerary places (e.g. Boyana ↔ National History Museum) aren't included.
 - Interests are empty: no interest catalogue is decided.
