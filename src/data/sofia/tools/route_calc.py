@@ -1,5 +1,13 @@
-import json,csv,heapq,math,statistics
+"""Offline GTFS/OSM estimates. Run from an input directory; see ../README.md.
+
+No network calls or third-party packages. --missing-only limits output to the
+two newly requested connections without replacing the preserved earlier batch.
+"""
+import argparse,json,csv,heapq,math,statistics
 from collections import defaultdict
+parser=argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--missing-only',action='store_true')
+args=parser.parse_args()
 def hv(a,b,c,d):
     R=6371000;p1,p2=math.radians(a),math.radians(c);dp=p2-p1;dl=math.radians(d-b)
     return 2*R*math.asin(math.sqrt(math.sin(dp/2)**2+math.cos(p1)*math.cos(p2)*math.sin(dl/2)**2))
@@ -54,7 +62,9 @@ conns.sort()
 tr=defaultdict(list)
 for r in csv.DictReader(open('transfers.txt')):
     tr[r['from_stop_id']].append((r['to_stop_id'],int(r['min_transfer_time'] or 0)))
-stopnode={s:snap(*c) for s,c in stops.items() if 42.635<c[0]<42.705 and 23.255<c[1]<23.365}
+# Only stops within 1 km of a place can contribute to its access/egress.
+# The cheap geographic filter avoids snapping thousands of irrelevant stops.
+stopnode={s:snap(*c) for s,c in stops.items() if 42.635<c[0]<42.705 and 23.255<c[1]<23.365 and any(hv(*c,*p)<1500 for p in P.values())}
 def walkto(k,maxm=1000):
     d=dij(sn[k],maxm);return {s:d[n]/SPEED*60 for s,n in stopnode.items() if n in d and d[n]<=maxm}
 acc={k:walkto(k) for k in P}
@@ -76,6 +86,8 @@ def csa(a,b,dep):
 legs=[('largo','alexander-nevsky-cathedral'),('alexander-nevsky-cathedral','muzeiko'),('muzeiko','national-history-museum'),('national-history-museum','largo')]
 for k in P:
     if k!='largo':legs+= [('largo',k),(k,'largo')]
+if args.missing_only:
+    legs=[('alexander-nevsky-cathedral','muzeiko'),('muzeiko','national-history-museum')]
 seen=set();out=[]
 for a,b in legs:
     if (a,b) in seen:continue

@@ -6,6 +6,9 @@ export const CHECKED_ON = "2026-11-11";
 /** Date the transit and walking data were downloaded and routes calculated. */
 export const ROUTES_CHECKED_ON = "2026-11-13";
 
+/** Official venue restrictions and museum ticket categories rechecked in this review. */
+export const REVIEW_CHECKED_ON = "2026-11-14";
+
 const verified = (label: string, url: string): Extract<SourceReference, { status: "verified" }> => ({
   status: "verified",
   label,
@@ -31,6 +34,18 @@ export const sources = {
     "National History Museum – Prices and working time",
     "https://historymuseum.org/prices-and-working-time/",
   ),
+  historyMuseumReview: {
+    ...verified("National History Museum – Prices and working time", "https://historymuseum.org/prices-and-working-time/"),
+    lastCheckedDate: REVIEW_CHECKED_ON,
+  },
+  earthAndManReview: {
+    ...verified("Earth and Man – Working hours and prices", "https://www.earthandman.org/language/en/working-hours-prices/"),
+    lastCheckedDate: REVIEW_CHECKED_ON,
+  },
+  boyanaChurchReview: {
+    ...verified("Boyana Church – Visitors information", "https://boyanachurch.info/en/visitors-information-en/"),
+    lastCheckedDate: REVIEW_CHECKED_ON,
+  },
   boyanaChurch: verified(
     "Boyana Church – Visitors information",
     "https://boyanachurch.info/en/visitors-information-en/",

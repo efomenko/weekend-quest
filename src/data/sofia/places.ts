@@ -1,5 +1,6 @@
 import type {
   DayOpeningHours,
+  LocalizedText,
   OpeningHours,
   Place,
   SourcedInformation,
@@ -73,7 +74,7 @@ export const earthAndManMuseum: Place = {
   address: { en: "4 Cherni Vrah Blvd, Sofia", bg: "бул. „Черни връх“ 4, София" },
   location: { latitude: 42.680157, longitude: 23.3208446 },
   visitDurationMinutes: missing(sources.earthAndMan),
-  // Closed on official holidays; 2026-11-21 has no known holiday exception.
+  // Sample-season hours; holiday restrictions are retained in venueVisitConditions below.
   openingHours: verified(everyDay(open("10:00", "18:00")), sources.earthAndMan),
   prices: verified(
     [
@@ -154,20 +155,33 @@ export const nationalHistoryMuseum: Place = {
   location: { latitude: 42.655156, longitude: 23.27091 },
   visitDurationMinutes: missing(sources.historyMuseum),
   // Official: Monday–Sunday; winter (1 Oct–31 Mar) 09:30–18:00, ticket office until 17:15.
-  openingHours: verified(everyDay(open("09:30", "18:00")), sources.historyMuseum),
+  openingHours: verified(everyDay(open("09:30", "18:00")), sources.historyMuseumReview),
   prices: verified(
     [
       {
-        label: { en: "Ticket for accompanying children", bg: "Билет за придружаващи деца" },
-        audience: "child",
+        label: { en: "Adult accompanied by children", bg: "Възрастен, придружен от деца" },
+        audience: "adult",
         conditions: {
-          en: "Published accompanying-children categories; rules for this group are not yet confirmed.",
-          bg: "Публикувани категории за придружаващи деца; правилата за тази група не са потвърдени.",
+          en: "Published accompanying-children category; eligibility for this group is not confirmed. No group total is calculated.",
+          bg: "Публикувана категория за посетители с деца; приложимостта за тази група не е потвърдена. Не се изчислява обща цена.",
         },
-        price: missing(sources.historyMuseum),
+        price: verified({ status: "priced", money: { amount: 3, currency: "EUR" } }, sources.historyMuseumReview),
+      },
+      {
+        label: { en: "Accompanying child over 7", bg: "Придружаващо дете над 7 години" },
+        audience: "child",
+        ageGuidance: {
+          minimumAgeYears: 8,
+          description: { en: "Over 7 years (whole-year ages 8 and above)", bg: "Над 7 години (навършени 8 и повече години)" },
+        },
+        conditions: {
+          en: "Published for children over 7 accompanying adults; eligibility for this group is not confirmed. No group total is calculated.",
+          bg: "Публикувано за деца над 7 години, придружаващи възрастни; приложимостта за тази група не е потвърдена. Не се изчислява обща цена.",
+        },
+        price: verified({ status: "priced", money: { amount: 2, currency: "EUR" } }, sources.historyMuseumReview),
       },
     ],
-    sources.historyMuseum,
+    sources.historyMuseumReview,
   ),
   suitability: missing(sources.historyMuseum),
   importance: {
@@ -192,20 +206,20 @@ export const boyanaChurch: Place = {
   location: { latitude: 42.644744, longitude: 23.266082 },
   // The venue's 10-minute limit is time inside the church, not total visit duration.
   visitDurationMinutes: missing(sources.boyanaChurch),
-  openingHours: verified(everyDay(open("09:00", "17:30")), sources.boyanaChurch),
+  openingHours: verified(everyDay(open("09:00", "17:30")), sources.boyanaChurchReview),
   prices: verified(
     [
       {
         label: { en: "Child ticket (ages 8 and 12)", bg: "Детски билет (8 и 12 години)" },
         audience: "child",
         conditions: {
-          en: "Time inside the church is limited to 10 minutes.",
-          bg: "Престоят вътре в църквата е ограничен до 10 минути.",
+          en: "A student category is published, but age alone does not establish student eligibility for either child.",
+          bg: "Публикувана е ученическа категория, но възрастта сама по себе си не потвърждава приложимостта за двете деца.",
         },
         price: { status: "missing", value: null, source: sources.boyanaChurch },
       },
     ],
-    sources.boyanaChurch,
+    sources.boyanaChurchReview,
   ),
   suitability: missing(sources.boyanaChurch),
   importance: {
@@ -248,3 +262,22 @@ export const sofiaPlaces: Place[] = [
   nationalHistoryMuseum,
   borisovaGradina,
 ];
+
+/** Source-backed restrictions that the existing OpeningHours type cannot express.
+ * Weekly hours above describe the November sample, not a year-round schedule.
+ * These are facts only: no admission, holiday, or itinerary behavior is implemented.
+ */
+export const venueVisitConditions: Partial<Record<string, SourcedInformation<LocalizedText>>> = {
+  "earth-and-man-museum": verified({
+    en: "Open daily 10:00–18:00 except Christmas, New Year and Easter. Family ticket is for parents with children; group eligibility is unconfirmed.",
+    bg: "Отворен всеки ден 10:00–18:00, с изключение на Коледа, Нова година и Великден. Семейният билет е за родители с деца; приложимостта за групата не е потвърдена.",
+  }, sources.earthAndManReview),
+  "national-history-museum": verified({
+    en: "Monday–Sunday. Winter (1 October–31 March): 09:30–18:00, ticket office until 17:15. Summer (1 April–30 September): 09:30–19:00, ticket office until 18:15. Closed 1 January, Orthodox Easter Sunday, 24 and 25 December.",
+    bg: "Понеделник–неделя. Зима (1 октомври–31 март): 09:30–18:00, каса до 17:15. Лято (1 април–30 септември): 09:30–19:00, каса до 18:15. Затворен на 1 януари, Великден (неделя), 24 и 25 декември.",
+  }, sources.historyMuseumReview),
+  "boyana-church": verified({
+    en: "Monday–Sunday. Winter (1 November–31 March): 09:00–17:30, ticket office until 17:20; summer (1 April–31 October): 09:30–18:00, ticket office until 17:50. Closed 1 January, Orthodox Easter Sunday, 24 and 25 December. At most 9 visitors inside; medieval interior access is limited to 10 minutes, not the total visit. Individual visits use the published slots; small groups up to 5 may visit with or without reservation, while organized groups need a confirmed reservation. Check slot availability with the venue.",
+    bg: "Понеделник–неделя. Зима (1 ноември–31 март): 09:00–17:30, каса до 17:20; лято (1 април–31 октомври): 09:30–18:00, каса до 17:50. Затворена на 1 януари, Великден (неделя), 24 и 25 декември. До 9 посетители вътре; престоят в средновековната част е до 10 минути, не цялото посещение. Индивидуалните посещения са в публикуваните часове; малки групи до 5 души могат да посетят със или без резервация, а организираните групи се нуждаят от потвърдена резервация. Свободните часове се проверяват с музея.",
+  }, sources.boyanaChurchReview),
+};

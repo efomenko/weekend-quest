@@ -4,7 +4,8 @@ import { serdicaLargo } from "./sample-trip";
 import { sources } from "./sources";
 
 const placePoint = (id: string): TripPoint => {
-  const p = sofiaPlaces.find((place) => place.id === id)!;
+  const p = sofiaPlaces.find((place) => place.id === id);
+  if (!p) throw new Error(`Unknown Sofia place: ${id}`);
   return { label: p.name, coordinates: p.location, placeId: p.id };
 };
 
