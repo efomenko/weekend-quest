@@ -20,8 +20,16 @@ const leg = (origin: TripPoint, destination: TripPoint, transitMin: number, walk
   { origin, destination, mode: "walking", durationMinutes: { status: "unverified", value: walkMin, source: sources.osmWalking } },
 ];
 
+/** Sources are known, but the interrupted calculation yielded no usable estimates. */
+const unresolvedLeg = (origin: TripPoint, destination: TripPoint): RouteEstimate[] => [
+  { origin, destination, mode: "public-transport", durationMinutes: { status: "missing", value: null, source: sources.sofiaGtfs } },
+  { origin, destination, mode: "walking", durationMinutes: { status: "missing", value: null, source: sources.osmWalking } },
+];
+
 export const sofiaRoutes: RouteEstimate[] = [
   ...leg(serdicaLargo, placePoint("alexander-nevsky-cathedral"), 13, 16), // walk 1195 m; transit range 11–14 min
+  ...unresolvedLeg(placePoint("alexander-nevsky-cathedral"), placePoint("muzeiko")),
+  ...unresolvedLeg(placePoint("muzeiko"), placePoint("national-history-museum")),
   ...leg(placePoint("alexander-nevsky-cathedral"), placePoint("borisova-gradina"), 19, 29), // walk 2138 m; transit range 19–24 min
   ...leg(placePoint("borisova-gradina"), placePoint("muzeiko"), 28, 40), // walk 3030 m; transit range 20–34 min
   ...leg(placePoint("muzeiko"), placePoint("earth-and-man-museum"), 25, 58), // walk 4372 m; transit range 25–30 min

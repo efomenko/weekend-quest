@@ -9,10 +9,11 @@ Curated, static data for the first validation slice. Uses the types in
 - `sources.ts` – source links; facts were checked on 2026-11-11.
 
 ## Routes
-`sample-itinerary.ts` proposes the order Largo → Alexander Nevsky → Borisova
-Gradina → Muzeiko → Earth and Man → Largo. `routes.ts` holds every leg of that
-order plus Largo ↔ each place, for public transport and walking. All values are
+`sample-itinerary.ts` records the requested order Largo → Alexander Nevsky Cathedral →
+Muzeiko → National History Museum → Largo. `routes.ts` represents every leg of that
+order plus the preserved Largo ↔ each place routes, for public transport and walking. All available values are
 our own derived estimates, so they are marked `unverified`. No Google results used.
+No visit times are assigned and no claim is made that this order fits 10:00–16:00.
 
 - **Public transport:** median door-to-door minutes over departures every 15 min,
   10:00–15:45 on 2026-11-21, including walking to and from stops (up to 1 km) and
@@ -38,5 +39,12 @@ our own derived estimates, so they are marked `unverified`. No Google results us
 - National History Museum: visit duration, child-ticket amounts, suitability missing; importance unverified. Winter hours are officially Monday–Sunday.
 - Boyana Church: visit duration, child ticket price, suitability missing; importance unverified. 10-minute limit is time inside the church.
 - Borisova Gradina: hours, price, visit duration, suitability, importance missing.
-- Routes: no leg is missing; all are unverified derived estimates. Legs between non-itinerary places (e.g. Boyana ↔ National History Museum) aren't included.
+- Routes: Alexander Nevsky Cathedral → Muzeiko and Muzeiko → National History Museum
+  remain missing for both modes: the GTFS/OSM calculation was interrupted before
+  usable results were produced. Known source references and their 2026-11-13 check
+  dates are retained; no travel times were guessed. Re-run `tools/route_calc.py`
+  with the downloaded GTFS files and `osm.json` to resolve these connections.
+  Existing estimates remain unverified and unchanged, including all Largo ↔ place
+  routes and the earlier between-stop connections. Other connections (e.g.
+  Boyana ↔ National History Museum) aren't included.
 - Interests are empty: no interest catalogue is decided.
