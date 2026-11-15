@@ -1,7 +1,7 @@
 """Offline GTFS/OSM estimates. Run from an input directory; see ../README.md.
 
-No network calls or third-party packages. --missing-only limits output to the
-two newly requested connections without replacing the preserved earlier batch.
+No network calls or third-party packages. Default output covers the frozen sample
+order and Largo pairs. --missing-only covers the two unresolved non-sample legs.
 """
 import argparse,json,csv,heapq,math,statistics
 from collections import defaultdict
@@ -83,7 +83,7 @@ def csa(a,b,dep):
                     if ar+m<arr[s2]:arr[s2]=ar+m
                 if ts in acc[b]:best=min(best,ar+acc[b][ts])
     return (best-dep)/60 if best<1e18 else None
-legs=[('largo','alexander-nevsky-cathedral'),('alexander-nevsky-cathedral','muzeiko'),('muzeiko','national-history-museum'),('national-history-museum','largo')]
+legs=[('largo','alexander-nevsky-cathedral'),('alexander-nevsky-cathedral','borisova-gradina'),('borisova-gradina','muzeiko'),('muzeiko','earth-and-man-museum'),('earth-and-man-museum','largo')]
 for k in P:
     if k!='largo':legs+= [('largo',k),(k,'largo')]
 if args.missing_only:

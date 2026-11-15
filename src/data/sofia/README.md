@@ -14,11 +14,30 @@ Curated, static data for the first validation slice. Uses the types in
   Prices are published categories, not confirmation of this family's eligibility.
 
 ## Routes
-`sample-itinerary.ts` records the requested order Largo → Alexander Nevsky Cathedral →
-Muzeiko → National History Museum → Largo. `routes.ts` represents every leg of that
+`sample-itinerary.ts` records the frozen order restored from commit `d92a49b`:
+Largo → Alexander Nevsky Cathedral → Borisova Gradina → Muzeiko → Earth and Man
+Museum → Largo. `routes.ts` represents every leg of that
 order plus the preserved Largo ↔ each place routes, for public transport and walking. All available values are
 our own derived estimates, so they are marked `unverified`. No Google results used.
 No visit times are assigned and no claim is made that this order fits 10:00–16:00.
+Boyana Church and the National History Museum remain among the six curated places,
+with their Largo routes preserved, but are outside this sample order.
+
+### Frozen-order coverage (reviewed 2026-11-15)
+
+All five legs retain both estimates exactly as recorded in `d92a49b`, with their
+original source references, 2026-11-13 check dates and `unverified` value status:
+
+| Leg | Public transport (minutes) | Walking (minutes) |
+| --- | ---: | ---: |
+| Largo → Alexander Nevsky Cathedral | 13 | 16 |
+| Alexander Nevsky Cathedral → Borisova Gradina | 19 | 29 |
+| Borisova Gradina → Muzeiko | 28 | 40 |
+| Muzeiko → Earth and Man Museum | 25 | 58 |
+| Earth and Man Museum → Largo | 16 | 28 |
+
+There are no missing estimates in the frozen order. This is a review of saved
+data, not a fresh source check or calculation; no failed downloads were retried.
 
 - **Public transport:** median door-to-door minutes over departures every 15 min,
   10:00–15:45 on 2026-11-21, including walking to and from stops (up to 1 km) and
@@ -46,7 +65,7 @@ No visit times are assigned and no claim is made that this order fits 10:00–16
   family eligibility and group total remain unknown. Winter hours are Monday–Sunday.
 - Boyana Church: visit duration, child ticket price, suitability missing; importance unverified. 10-minute limit is time inside the church.
 - Borisova Gradina: hours, price, visit duration, suitability, importance missing.
-- Routes: Alexander Nevsky Cathedral → Muzeiko and Muzeiko → National History Museum
+- Non-sample routes: Alexander Nevsky Cathedral → Muzeiko and Muzeiko → National History Museum
    remain missing for both modes. On 2026-11-14 the GTFS download succeeded
    (feed 1.1, coverage 2026-11-14–2027-11-14), but a usable OSM extract could not
    be downloaded: Overpass services returned timeouts, 429/504 errors; the direct
@@ -60,28 +79,28 @@ No visit times are assigned and no claim is made that this order fits 10:00–16
   Boyana ↔ National History Museum) aren't included.
 - Interests are empty: no interest catalogue is decided.
 
-## Acceptance review (2026-11-14)
+## Acceptance review (facts 2026-11-14; frozen order 2026-11-15)
 
 - All six approved places retain original English/Bulgarian names, descriptions,
   addresses and supplied coordinates. Ratings remain explicitly missing.
 - Sample trip remains 2026-11-21, Europe/Sofia, 10:00–16:00, public transport,
   two adults and children aged 8 and 12. Start and end remain the same bilingual
   Largo point (42.69745, 23.321332).
-- Original fact checks remain dated 2026-11-11; today's museum categories and
+- Original fact checks remain dated 2026-11-11; reviewed museum categories and
   additional official restrictions use sources dated 2026-11-14.
 - Weekly hours represent the November sample, not a year-round guarantee.
   Seasonal ranges, holiday exceptions and last-ticket times are retained in
   `venueVisitConditions`; empty `dateExceptions` is not proof of holiday opening.
   Boyana's individual slots and reservation restrictions are separate from opening
   hours, and its ten-minute interior limit is not a total visit duration.
-- All four directed legs of the revised order have records for both modes:
-  Largo → Nevsky (13 transit / 16 walking minutes), Nevsky → Muzeiko (missing),
-  Muzeiko → National History Museum (missing), museum → Largo (38 / 88).
+- All five directed legs of the frozen order have numeric records for both modes,
+  as listed above and compared with `d92a49b`. The two unresolved connections are
+  preserved explicitly missing outside the sample order.
   Existing Largo ↔ all six places and earlier between-place estimates are preserved.
   All numeric route estimates remain **unverified**, not official travel times.
 - No visits are scheduled, no group totals are calculated, and no claim is made
-  that this order fits the six-hour window. Route completion remains blocked by
-  unavailable walking-network input, not by any assumed itinerary behavior.
+  that this order fits the six-hour window. The frozen order has complete estimate
+  coverage, not verified journey times or established itinerary feasibility.
 
 ## Reproducing the route estimates
 
@@ -112,10 +131,13 @@ network requests. Inputs and generated `legs.json` must stay outside the project
 3. From that input directory run:
 
    ```bash
-   python3 /absolute/path/to/project/src/data/sofia/tools/route_calc.py --missing-only
+   python3 /absolute/path/to/project/src/data/sofia/tools/route_calc.py
    ```
 
-   Omit `--missing-only` to recalculate the revised-order legs and Largo pairs.
+   The default covers the frozen-order legs and Largo pairs. `--missing-only`
+   covers the two unresolved non-sample connections. These instructions are for
+   future offline reproduction; no downloads or calculations were retried during
+   the final freeze review.
    Output `legs.json` records distance, rounded walking minutes, transit median,
    min/max and successful departure count (`n`, expected 24 for full coverage).
    Preserve the JSON, original ZIP/extract, query, download dates and SHA-256 hashes
@@ -141,7 +163,7 @@ network requests. Inputs and generated `legs.json` must stay outside the project
   possible** without the original GTFS/OSM snapshots and their query. The commands
   above reproduce the documented method with newly downloaded inputs; they do not
   guarantee identical historical values. The 2026-11-14 attempt produced no usable
-  route output, so the new connections still need recalculation.
+  route output, so the two unresolved non-sample connections still lack estimates.
 - GTFS input is unchanged; derived medians are Weekend Quest's calculations,
   not official journey results. Use the full CC BY 4.0 credit above, linking the
   feed, reuse terms and licence. OSM extracts and derived walking values require
