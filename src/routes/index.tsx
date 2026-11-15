@@ -1,14 +1,22 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { AppShell } from "@/components/layout/AppShell";
-import { appConfig } from "@/config/app";
+import { SofiaPlanner } from "@/features/sofia-planner/SofiaPlanner";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: appConfig.name },
-      { name: "description", content: appConfig.tagline },
-      { property: "og:title", content: appConfig.name },
-      { property: "og:description", content: appConfig.tagline },
+      { title: "Sofia family trip planner | Weekend Quest" },
+      {
+        name: "description",
+        content:
+          "Preview a curated Sofia family day, choose walking or public transport, and explore sourced route estimates.",
+      },
+      { property: "og:title", content: "Sofia family trip planner | Weekend Quest" },
+      {
+        property: "og:description",
+        content:
+          "Preview a curated Sofia family day, choose walking or public transport, and explore sourced route estimates.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -19,10 +27,7 @@ export const Route = createFileRoute("/")({
 function Index() {
   return (
     <AppShell>
-      <section className="space-y-3">
-        <h1 className="font-display text-3xl font-bold tracking-tight md:text-5xl">{appConfig.name}</h1>
-        <p className="max-w-prose text-muted-foreground md:text-lg">{appConfig.tagline}</p>
-      </section>
+      <SofiaPlanner />
     </AppShell>
   );
 }
