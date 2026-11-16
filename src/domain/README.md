@@ -1,6 +1,41 @@
 # domain
 Pure business logic and types. No React, no I/O. Easy to unit-test.
 
+## Schedule proposal (issue #10)
+
+`proposeSchedule` in `schedule.ts` accepts a trip, ordered place IDs, places and
+route estimates. Pass the existing Sofia `sampleTrip`, `proposedStopOrder`,
+`sofiaPlaces` and `sofiaRoutes`; select the transport mode on the trip argument.
+It neither imports these datasets nor changes them. No UI integration is added.
+
+- Visits follow the supplied order, directly after each incoming journey. There
+  is no waiting, replacement duration, reordering, skipped stop or break insertion.
+- Times use destination-local calendar arithmetic, including date rollover.
+  Dated opening exceptions override weekly entries. Opening windows are checked
+  against the proposed visit, not used to infer durations. A closed day produces
+  a warning even when visit times are unknown.
+- Missing durations make the dependent departure, later arrivals and final time
+  null. A known incoming journey can still produce an arrival before the first
+  missing visit duration. Unverified inputs can produce provisional times, but
+  never verified times or confirmed overall feasibility.
+- Stops retain original route, duration and opening-hours objects, including
+  source references and check dates. Duration totals retain all contributing
+  sources and become null if any component is missing; they are not partial sums.
+- Missing or unverified schedule facts take precedence over conflicts: overall
+  feasibility is `unknown`, with conflicts still explained in bilingual warnings.
+- Admission categories are not selected or multiplied without eligibility rules.
+  Group costs stay explicitly missing (null), never zero or free. This function
+  checks temporal feasibility, not affordability, ticket availability, holidays
+  described only in prose, accessibility or live disruption. Weekly Sofia hours
+  are curated for the November sample, not a year-round guarantee.
+
+For the frozen Sofia sample, arrival at Alexander Nevsky is provisionally 10:13
+by public transport or 10:16 walking. Its missing visit duration makes departure
+and every later visit/return time unknown. Total travel is an unverified 101 or
+171 minutes respectively, including the return; total visits and group costs
+are unknown. Muzeiko's 180 minutes remain unverified; Borisova's hours remain
+missing. Neither mode establishes that the trip fits 10:00–16:00.
+
 ## Initial trip-planner types
 
 `trip-planner.ts` defines trip inputs, places, source references, route estimates,
