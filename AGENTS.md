@@ -34,3 +34,4 @@ use the editor.
 - `src/services`: all data access; UI reaches it only via hooks — keeps UI decoupled from data sources.
 - `src/features/<name>`: feature UI + hooks; `src/components` shared UI; `src/routes` thin pages — keeps routes minimal.
 - Styles are mobile-first: base classes target phones, `md:`/`lg:` add larger layouts.
+- Scheduling accepts trip, ordered IDs, places and routes as arguments in `src/domain`; it never imports curated data or performs I/O, so schedule rules stay independent of data access and UI.

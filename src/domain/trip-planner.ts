@@ -29,7 +29,11 @@ export type SourceReference =
  */
 export type SourcedInformation<T> =
   | { status: "verified"; value: T; source: Extract<SourceReference, { status: "verified" }> }
-  | { status: "unverified"; value: T; source: Extract<SourceReference, { status: "verified" | "unverified" }> }
+  | {
+      status: "unverified";
+      value: T;
+      source: Extract<SourceReference, { status: "verified" | "unverified" }>;
+    }
   | { status: "missing"; value: null; source: SourceReference };
 
 export interface Coordinates {
@@ -59,13 +63,7 @@ export interface Trip {
 }
 
 export type Weekday =
-  | "monday"
-  | "tuesday"
-  | "wednesday"
-  | "thursday"
-  | "friday"
-  | "saturday"
-  | "sunday";
+  "monday" | "tuesday" | "wednesday" | "thursday" | "friday" | "saturday" | "sunday";
 
 export interface OpeningInterval {
   opensAt: LocalTime;
@@ -75,9 +73,7 @@ export interface OpeningInterval {
 }
 
 export type DayOpeningHours =
-  | { status: "open"; intervals: OpeningInterval[] }
-  | { status: "closed" }
-  | { status: "unknown" };
+  { status: "open"; intervals: OpeningInterval[] } | { status: "closed" } | { status: "unknown" };
 
 export interface OpeningHours {
   weekly: Record<Weekday, DayOpeningHours>;
@@ -92,9 +88,7 @@ export interface Money {
 }
 
 export type AdmissionPrice =
-  | { status: "free" }
-  | { status: "priced"; money: Money }
-  | { status: "unknown" };
+  { status: "free" } | { status: "priced"; money: Money } | { status: "unknown" };
 
 export interface VenueAgeGuidance {
   /** Optional inclusive bounds from the venue, not global child/teen cutoffs. */
@@ -166,8 +160,19 @@ export interface RouteEstimate {
 
 export interface ItineraryTiming {
   date: LocalDate;
-  startTime: LocalTime;
-  endTime: LocalTime;
+  /** Null times remain unknown; they are never treated as zero-duration visits. */
+  startTime: LocalTime | null;
+  endTime: LocalTime | null;
+  endDate: LocalDate | null;
+  startStatus: "verified" | "unverified" | "missing";
+  endStatus: "verified" | "unverified" | "missing";
+}
+
+/** A sum retains every contributing source, not an arbitrarily chosen single source. */
+export interface ScheduleDurationTotal {
+  status: "verified" | "unverified" | "missing";
+  value: number | null;
+  sources: SourceReference[];
 }
 
 export type Feasibility = "feasible" | "infeasible" | "unknown";
@@ -197,7 +202,8 @@ export interface ItineraryStop {
   id: string;
   placeId: PlaceId;
   timing: ItineraryTiming;
-  visitDurationMinutes: number;
+  visitDurationMinutes: SourcedInformation<number>;
+  openingHours: SourcedInformation<OpeningHours>;
   /** Null means no incoming leg, not an unknown travel duration. */
   incomingTravel: RouteEstimate | null;
   groupCost: SourcedInformation<CostEstimate>;
@@ -210,8 +216,10 @@ export interface Itinerary {
   stops: ItineraryStop[];
   /** Optional endpoint travel is counted separately from visits. */
   endingTravel: RouteEstimate | null;
-  totalVisitDurationMinutes: number;
-  totalTravelDurationMinutes: SourcedInformation<number>;
+  totalVisitDurationMinutes: ScheduleDurationTotal;
+  totalTravelDurationMinutes: ScheduleDurationTotal;
+  /** Includes the optional return leg; null means the return time is unknown. */
+  endingTiming: ItineraryTiming;
   groupCost: SourcedInformation<CostEstimate>;
   feasibility: Feasibility;
   warnings: ItineraryWarning[];
