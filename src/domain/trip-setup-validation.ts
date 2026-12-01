@@ -1,4 +1,12 @@
 import type { Trip } from "./trip-planner";
+import { z } from "zod";
+
+const childAgeSchema = z.number().int().min(0).max(17);
+
+/** Group entry only; venue-specific eligibility is not determined here. */
+export function isValidChildAge(age: number): boolean {
+  return childAgeSchema.safeParse(age).success;
+}
 
 export type TripSetupErrorCode = "end-time-not-after-start";
 
