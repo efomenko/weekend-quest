@@ -1,4 +1,5 @@
-import type { FormEvent } from "react";
+import { useState, type FormEvent } from "react";
+import { isValidChildAge, validateTripSetup } from "@/domain/trip-setup-validation";
 import {
   ArrowRight,
   BusFront,
@@ -37,8 +38,22 @@ export function TripSetupForm({
   updateChildAge,
   onContinue,
 }: TripSetupFormProps) {
+  const [submitted, setSubmitted] = useState(false);
+  const endTimeInvalid = validateTripSetup(trip).includes("end-time-not-after-start");
+  const showEndTimeError = submitted && endTimeInvalid;
+
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    setSubmitted(true);
+    if (endTimeInvalid) {
+      document.getElementById("end-time")?.focus();
+      return;
+    }
+    const invalidChildIndex = trip.childAgesYears.findIndex((age) => !isValidChildAge(age));
+    if (invalidChildIndex >= 0) {
+      document.getElementById(`child-age-${invalidChildIndex}`)?.focus();
+      return;
+    }
     onContinue();
   }
 
@@ -112,8 +127,19 @@ export function TripSetupForm({
                     required
                     value={trip.endTime}
                     onChange={(event) => updateTrip("endTime", event.target.value)}
+                    aria-invalid={showEndTimeError || undefined}
+                    aria-describedby={showEndTimeError ? "end-time-error" : undefined}
                     className="h-11"
                   />
+                  {showEndTimeError && (
+                    <p
+                      id="end-time-error"
+                      role="alert"
+                      className="text-sm font-medium text-destructive"
+                    >
+                      End time must be later than the start time.
+                    </p>
+                  )}
                 </div>
               </div>
               <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
@@ -182,16 +208,33 @@ export function TripSetupForm({
                     <Input
                       id={`child-age-${index}`}
                       type="number"
-                      min="1"
+                      min="0"
+                      max="17"
                       step="1"
                       required
-                      value={age || ""}
-                      onChange={(event) => updateChildAge(index, Number(event.target.value))}
+                      value={Number.isNaN(age) ? "" : age}
+                      onChange={(event) => updateChildAge(index, event.target.valueAsNumber)}
+                      onInvalid={() => setSubmitted(true)}
+                      aria-invalid={(submitted && !isValidChildAge(age)) || undefined}
+                      aria-describedby={`child-age-help${submitted && !isValidChildAge(age) ? ` child-age-error-${index}` : ""}`}
                       className="h-11"
                     />
+                    {submitted && !isValidChildAge(age) && (
+                      <p
+                        id={`child-age-error-${index}`}
+                        role="alert"
+                        className="text-sm text-destructive"
+                      >
+                        Enter a whole age from 0 to 17. People aged 18 or older belong in Adults.
+                      </p>
+                    )}
                   </div>
                 ))}
               </div>
+              <p id="child-age-help" className="text-sm text-muted-foreground">
+                Child ages: 0–17 inclusive. Enter people aged 18 or older as adults. Each venue’s
+                published rules determine ticket and activity eligibility.
+              </p>
             </section>
 
             <section aria-labelledby="transport-heading" className="space-y-4">

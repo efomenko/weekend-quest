@@ -1,4 +1,5 @@
 <!-- LOVABLE:BEGIN -->
+
 > [!IMPORTANT]
 > This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
 > published git history — force pushing, or rebasing/amending/squashing commits
@@ -27,11 +28,14 @@ use the editor.
   `LOVABLE_API_KEY`. When Lovable does not provide one, users can bring their
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
+
 <!-- LOVABLE:END -->
 
 ## Project structure
+
 - `src/domain`: pure business logic/types, no React or I/O — keeps rules testable.
 - `src/services`: all data access; UI reaches it only via hooks — keeps UI decoupled from data sources.
 - `src/features/<name>`: feature UI + hooks; `src/components` shared UI; `src/routes` thin pages — keeps routes minimal.
 - Styles are mobile-first: base classes target phones, `md:`/`lg:` add larger layouts.
 - Scheduling accepts trip, ordered IDs, places and routes as arguments in `src/domain`; it never imports curated data or performs I/O, so schedule rules stay independent of data access and UI.
+- Setup validation lives separately from scheduling in `src/domain`; form errors must not change schedule or venue eligibility rules.
