@@ -1,34 +1,53 @@
-# Sofia sample data (issue #6)
+# Sofia sample data — current validation (issue #16)
 
-Curated, static data for the first validation slice. Uses the types in
-`src/domain/trip-planner.ts`. No fetching, scheduling, or calculations.
+## Approved dates
 
-- `sample-trip.ts` – 2026-11-21, 10:00–16:00 (Europe/Sofia), 2 adults, children 8 and 12, start and return at the Largo.
-- `places.ts` – the six approved places. Descriptions are our own short wording; facts link to their source.
-- `routes.ts` – Largo ↔ place legs for walking and public transport.
-- `sources.ts` – source links; facts were checked on 2026-11-11.
-- `places.ts` also exports `venueVisitConditions`, bilingual sourced restrictions
-  for holiday closures, seasonal hours, ticket-office cutoffs and church access.
-  Museum accompanying-adult (€3) and accompanying-child-over-7 (€2) categories
-  and these restrictions were reviewed on 2026-11-14 using separately dated sources.
-  Prices are published categories, not confirmation of this family's eligibility.
+The owner [approved this in issue #16](https://github.com/efomenko/weekend-quest/issues/16#issuecomment-7476598118)
+(checked 2026-12-07). `sample-trip.ts` uses **Saturday, 16 January 2027** as the active
+validation date. Time zone, 10:00–16:00, two adults, children aged 8 and 12, public
+transport default and the bilingual Largo start/end (42.69745, 23.321332) are unchanged.
 
-## Routes
-`sample-itinerary.ts` records the frozen order restored from commit `d92a49b`:
-Largo → Alexander Nevsky Cathedral → Borisova Gradina → Muzeiko → Earth and Man
-Museum → Largo. `routes.ts` represents every leg of that
-order plus the preserved Largo ↔ each place routes, for public transport and walking. All available values are
-our own derived estimates, so they are marked `unverified`. No Google results used.
-No visit times are assigned and no claim is made that this order fits 10:00–16:00.
-Boyana Church and the National History Museum remain among the six curated places,
-with their Largo routes preserved, but are outside this sample order.
+`historical/` is the clearly separate **21 November 2026 regression fixture**: exact
+copies of the trip, places, routes, sources, order and README from latest main
+(`907e42c`). Its date-specific data is not current.
 
-### Frozen-order coverage (reviewed 2026-11-15)
+Frozen order: Largo → Alexander Nevsky Cathedral → Borisova Gradina → Muzeiko →
+Earth and Man Museum → Largo. Boyana Church and the National History Museum stay in
+the six-place dataset, outside the order, with their earlier source dates unchanged.
 
-All five legs retain both estimates exactly as recorded in `d92a49b`, with their
-original source references, 2026-11-13 check dates and `unverified` value status:
+## Files
 
-| Leg | Public transport (minutes) | Walking (minutes) |
+- `sample-trip.ts`, `sample-itinerary.ts`: active trip and frozen order.
+- `places.ts`, `sources.ts`: six bilingual places; separately named current references.
+- `validation-review.ts`: approval, date-specific uncertainty, published duration
+  guidance and route-reuse limits. Static evidence only, not scheduling behavior.
+- `routes.ts`, `tools/route_calc.py`: preserved route records and offline method.
+
+## Venue evidence checked 2026-12-07
+
+| Venue | Supported fact | Still uncertain |
+| --- | --- | --- |
+| Alexander Nevsky Cathedral | [Visit Sofia](https://visitsofia.bg/en/cityinfrastructure/what-to-see/temples/st-alexander-nevsky-cathedral): general hours 07:00–17:30. | No weekday breakdown or January exception calendar, so hours are now **unverified**. Duration, price and suitability missing. |
+| Borisova Gradina | [Visit Sofia](https://visitsofia.bg/bg/cityinfrastructure/%D0%BA%D0%B0%D0%BA%D0%B2%D0%BE-%D0%B4%D0%B0-%D0%BF%D0%BE%D1%81%D0%B5%D1%82%D1%8F/%D0%B7%D0%B5%D0%BB%D0%B5%D0%BD%D0%B0-%D1%81%D0%BE%D1%84%D0%B8%D1%8F/borisova-gradina-garden): description and location only. | Hours, exceptions, price, duration and suitability missing; not assumed open or free. |
+| Muzeiko | [Hours](https://muzeiko.com/en/pages/ceni-i-rabotno-vreme-36.html): Tuesday–Sunday 10:00–18:00, Monday closed. [FAQ](https://muzeiko.com/en/faq): allow 2–4 hours; tickets tied to date/slot. [Price table](https://muzeiko.com/uploads/files/Pages_Page/thumbs/big_33e7276dba37a9d2b83299ea98ce3d2ce96c6610.png). | Holiday list covers 2026 only; January opening and slots unconfirmed. 180 minutes remains an unverified midpoint. |
+| Earth and Man Museum | [Venue page](https://www.earthandman.org/language/en/working-hours-prices/): daily 10:00–18:00 except Christmas, New Year and Easter; prices from 1 January 2026. | Holiday dates are not listed and not inferred; 16 January, duration and family eligibility unconfirmed. |
+
+Empty `dateExceptions` means no supported exception, not confirmed opening.
+
+### Ticket categories (original EUR amounts; published BGN kept in text)
+
+- Earth and Man: individual EUR 5.00 / BGN 9.78; pupils, students and pensioners
+  EUR 2.00 / BGN 3.91; persons under seven free; family ticket (parents with children)
+  EUR 7.60 / BGN 14.86 total. Free entry is not applied to the children aged 8 and 12.
+- Muzeiko: kids till 2 free; kids 2–18 EUR 6.14; adults above 18 EUR 6.14; university
+  students till 25 / seniors EUR 5.11; happy hour 16:00–18:00 EUR 5.11; people with
+  disabilities free. Boundary wording is preserved; concessions need documents; discounts
+  do not combine. Voucher prices are not regular tickets.
+- No family totals or eligibility are inferred; unknown prices are never free. Ratings stay missing.
+
+## Route estimates (preserved, not newly checked)
+
+| Leg | Public transport | Walking |
 | --- | ---: | ---: |
 | Largo → Alexander Nevsky Cathedral | 13 | 16 |
 | Alexander Nevsky Cathedral → Borisova Gradina | 19 | 29 |
@@ -36,71 +55,24 @@ original source references, 2026-11-13 check dates and `unverified` value status
 | Muzeiko → Earth and Man Museum | 25 | 58 |
 | Earth and Man Museum → Largo | 16 | 28 |
 
-There are no missing estimates in the frozen order. This is a review of saved
-data, not a fresh source check or calculation; no failed downloads were retried.
+All values remain **unverified**, with their unchanged GTFS/OSM sources and
+**2026-11-13** check date. Transit was calculated for 2026-11-21, not 2027-01-16;
+walking assumes 4.5 km/h. No downloads or recalculations were attempted. Largo pairs
+for all six places and the two missing non-sample legs remain unchanged.
 
-- **Public transport:** median door-to-door minutes over departures every 15 min,
-  10:00–15:45 on 2026-11-21, including walking to and from stops (up to 1 km) and
-  feed transfers. Data: Sofia Urban Mobility Center GTFS, feed 1.1, downloaded
-  2026-11-13 from https://gtfs.sofiatraffic.bg/api/v1/static. Reuse terms:
-  https://www.sofia.bg/bg/w/6679634 (CC BY 4.0). Attribution: "Contains public
-  transport data from Sofia Urban Mobility Center, licensed under CC BY 4.0
-  (https://creativecommons.org/licenses/by/4.0/). Travel times were calculated
-  by Weekend Quest and are not official." The feed was not changed.
-- **Walking:** shortest path on OpenStreetMap footways (Overpass API, downloaded
-  2026-11-13) at an assumed 4.5 km/h, which isn't checked against families with children. Attribution: "© OpenStreetMap
-  contributors, ODbL (https://www.openstreetmap.org/copyright)". ODbL allows
-  storing derived results with attribution.
-- Recalculate with `tools/route_calc.py` (Python standard library); instructions below.
-- Delays, live disruptions, and accessibility aren't modelled. The National History Museum point snaps
-  210 m to the nearest connected footpath, so its legs are less precise.
+- Transit: “Contains public transport data from Sofia Urban Mobility Center, licensed
+  under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Travel times were
+  calculated by Weekend Quest and are not official.” Feed (data-file download):
+  https://gtfs.sofiatraffic.bg/api/v1/static; reuse terms: https://www.sofia.bg/bg/w/6679634.
+- Walking: “© OpenStreetMap contributors, ODbL (https://www.openstreetmap.org/copyright)”.
+  Storing derived results requires attribution; adapted databases may carry share-alike duties.
+- No Google data is used.
 
-## Missing or unverified
-- Ratings: missing for all places.
-- Alexander Nevsky: price, visit duration, suitability missing; importance unverified (our summary).
-- Earth and Man: visit duration, suitability, importance missing. €7.60 family ticket kept, eligibility unconfirmed; no group total.
-- Muzeiko: regular ticket price missing (voucher price not used); 180 min is our unverified midpoint of the venue's 2–4 h; importance missing.
-- National History Museum: visit duration and suitability missing; importance unverified.
-  Published accompanying-adult and accompanying-child-over-7 amounts are now retained;
-  family eligibility and group total remain unknown. Winter hours are Monday–Sunday.
-- Boyana Church: visit duration, child ticket price, suitability missing; importance unverified. 10-minute limit is time inside the church.
-- Borisova Gradina: hours, price, visit duration, suitability, importance missing.
-- Non-sample routes: Alexander Nevsky Cathedral → Muzeiko and Muzeiko → National History Museum
-   remain missing for both modes. On 2026-11-14 the GTFS download succeeded
-   (feed 1.1, coverage 2026-11-14–2027-11-14), but a usable OSM extract could not
-   be downloaded: Overpass services returned timeouts, 429/504 errors; the direct
-   OSM map API also failed. The earlier raw 2026-11-13 input files are not available
-   in this checkout. Both modes require that walking network under the current
-   method (transit includes stop access and egress), so no numeric result is supported.
-   Original source references and their 2026-11-13 dates are retained, not falsely
-   relabelled as successfully recalculated on 2026-11-14. No times were guessed.
-  Existing estimates remain unverified and unchanged, including all Largo ↔ place
-  routes and the earlier between-stop connections. Other connections (e.g.
-  Boyana ↔ National History Museum) aren't included.
-- Interests are empty: no interest catalogue is decided.
+## Remaining gaps
 
-## Acceptance review (facts 2026-11-14; frozen order 2026-11-15)
-
-- All six approved places retain original English/Bulgarian names, descriptions,
-  addresses and supplied coordinates. Ratings remain explicitly missing.
-- Sample trip remains 2026-11-21, Europe/Sofia, 10:00–16:00, public transport,
-  two adults and children aged 8 and 12. Start and end remain the same bilingual
-  Largo point (42.69745, 23.321332).
-- Original fact checks remain dated 2026-11-11; reviewed museum categories and
-  additional official restrictions use sources dated 2026-11-14.
-- Weekly hours represent the November sample, not a year-round guarantee.
-  Seasonal ranges, holiday exceptions and last-ticket times are retained in
-  `venueVisitConditions`; empty `dateExceptions` is not proof of holiday opening.
-  Boyana's individual slots and reservation restrictions are separate from opening
-  hours, and its ten-minute interior limit is not a total visit duration.
-- All five directed legs of the frozen order have numeric records for both modes,
-  as listed above and compared with `d92a49b`. The two unresolved connections are
-  preserved explicitly missing outside the sample order.
-  Existing Largo ↔ all six places and earlier between-place estimates are preserved.
-  All numeric route estimates remain **unverified**, not official travel times.
-- No visits are scheduled, no group totals are calculated, and no claim is made
-  that this order fits the six-hour window. The frozen order has complete estimate
-  coverage, not verified journey times or established itinerary feasibility.
+Exact durations are missing or unverified; January opening, slots and route times are
+unconfirmed; eligibility and group costs are unknown. The data does not establish a
+feasible six-hour itinerary.
 
 ## Reproducing the route estimates
 
