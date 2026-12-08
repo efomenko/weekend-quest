@@ -8,10 +8,10 @@ export const serdicaLargo: TripPoint = {
   coordinates: { latitude: 42.69745, longitude: 23.321332 },
 };
 
-/** Sample validation trip: start and return at the Largo. */
+/** Active validation trip approved in issue #16; the 2026-11-21 fixture lives in historical/. */
 export const sampleTrip: Trip = {
   destination: { name: { en: "Sofia", bg: "София" }, timeZone: "Europe/Sofia" },
-  date: "2026-11-21",
+  date: "2027-01-16",
   startTime: "10:00",
   endTime: "16:00",
   startingPoint: serdicaLargo,

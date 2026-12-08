@@ -17,13 +17,18 @@ const open = (opensAt: string, closesAt: string): DayOpeningHours => ({
 
 const everyDay = (day: DayOpeningHours): OpeningHours => ({
   weekly: {
-    monday: day, tuesday: day, wednesday: day, thursday: day,
-    friday: day, saturday: day, sunday: day,
+    monday: day,
+    tuesday: day,
+    wednesday: day,
+    thursday: day,
+    friday: day,
+    saturday: day,
+    sunday: day,
   },
   dateExceptions: [],
 });
 
-const verified = <T,>(value: T, source: VerifiedSource): SourcedInformation<T> => ({
+const verified = <T>(value: T, source: VerifiedSource): SourcedInformation<T> => ({
   status: "verified",
   value,
   source,
@@ -46,9 +51,14 @@ export const alexanderNevskyCathedral: Place = {
   },
   address: { en: "Alexander Nevsky Square, Sofia", bg: "пл. „Св. Александър Невски“, София" },
   location: { latitude: 42.695806, longitude: 23.332798 },
-  visitDurationMinutes: missing(sources.alexanderNevsky),
-  openingHours: verified(everyDay(open("07:00", "17:30")), sources.alexanderNevsky),
-  prices: missing(sources.alexanderNevsky),
+  visitDurationMinutes: missing(sources.alexanderNevskyValidation),
+  // General hours without a weekday breakdown; kept uncertain rather than proof of Saturday opening.
+  openingHours: {
+    status: "unverified",
+    value: everyDay(open("07:00", "17:30")),
+    source: sources.alexanderNevskyValidation,
+  },
+  prices: missing(sources.alexanderNevskyValidation),
   suitability: missing(sources.alexanderNevsky),
   importance: {
     status: "unverified",
@@ -73,25 +83,61 @@ export const earthAndManMuseum: Place = {
   },
   address: { en: "4 Cherni Vrah Blvd, Sofia", bg: "бул. „Черни връх“ 4, София" },
   location: { latitude: 42.680157, longitude: 23.3208446 },
-  visitDurationMinutes: missing(sources.earthAndMan),
-  // Sample-season hours; holiday restrictions are retained in venueVisitConditions below.
-  openingHours: verified(everyDay(open("10:00", "18:00")), sources.earthAndMan),
+  visitDurationMinutes: missing(sources.earthAndManValidation),
+  // Published daily hours; holiday names are not expanded into invented dates.
+  openingHours: verified(everyDay(open("10:00", "18:00")), sources.earthAndManValidation),
   prices: verified(
     [
+      {
+        label: { en: "Individual visitors", bg: "Индивидуални посетители" },
+        audience: "other",
+        conditions: {
+          en: "Published EUR 5.00 / BGN 9.78; no age eligibility is inferred.",
+          bg: "Публикувани 5,00 EUR / 9,78 BGN; не се извежда възрастова приложимост.",
+        },
+        price: verified(
+          { status: "priced", money: { amount: 5, currency: "EUR" } },
+          sources.earthAndManValidation,
+        ),
+      },
+      {
+        label: { en: "Pupils, students and pensioners", bg: "Ученици, студенти и пенсионери" },
+        audience: "other",
+        conditions: {
+          en: "Published EUR 2.00 / BGN 3.91; age alone does not establish pupil eligibility.",
+          bg: "Публикувани 2,00 EUR / 3,91 BGN; възрастта сама по себе си не потвърждава ученическа приложимост.",
+        },
+        price: verified(
+          { status: "priced", money: { amount: 2, currency: "EUR" } },
+          sources.earthAndManValidation,
+        ),
+      },
+      {
+        label: { en: "Persons under seven", bg: "Лица под седем години" },
+        audience: "child",
+        conditions: {
+          en: "Published free-entry category; not applied to the sample children aged 8 and 12.",
+          bg: "Публикувана категория за безплатен вход; не се прилага за децата на 8 и 12 г. от примера.",
+        },
+        price: verified({ status: "free" }, sources.earthAndManValidation),
+      },
       {
         label: { en: "Family ticket", bg: "Семеен билет" },
         audience: "group",
         conditions: {
-          en: "Listed for parents with children; eligibility for this group is not yet confirmed.",
-          bg: "Посочен за родители с деца; приложимостта за тази група още не е потвърдена.",
+          en: "Published as a total for parents with children: EUR 7.60 / BGN 14.86. Eligibility for this group is not confirmed.",
+          bg: "Публикуван като обща цена за родители с деца: 7,60 EUR / 14,86 BGN. Приложимостта за тази група не е потвърдена.",
         },
-        price: verified({ status: "priced", money: { amount: 7.6, currency: "EUR" } }, sources.earthAndMan),
+        price: verified(
+          { status: "priced", money: { amount: 7.6, currency: "EUR" } },
+          sources.earthAndManValidation,
+        ),
       },
     ],
-    sources.earthAndMan,
+    sources.earthAndManValidation,
   ),
-  suitability: missing(sources.earthAndMan),
-  importance: missing(sources.earthAndMan),
+  suitability: missing(sources.earthAndManValidation),
+  importance: missing(sources.earthAndManValidation),
   rating: noRating,
 };
 
@@ -105,7 +151,7 @@ export const muzeiko: Place = {
   address: { en: "3 Prof. Boyan Kamenov St, Sofia", bg: "ул. „Проф. Боян Каменов“ 3, София" },
   location: { latitude: 42.659716, longitude: 23.355057 },
   // Our midpoint of the venue's recommended 2–4 hours, not a venue-stated typical duration.
-  visitDurationMinutes: { status: "unverified", value: 180, source: sources.muzeikoFaq },
+  visitDurationMinutes: { status: "unverified", value: 180, source: sources.muzeikoFaqValidation },
   openingHours: verified(
     {
       weekly: {
@@ -119,10 +165,79 @@ export const muzeiko: Place = {
       },
       dateExceptions: [],
     },
-    sources.muzeikoHours,
+    sources.muzeikoHoursValidation,
   ),
-  // Regular time-slot price not confirmed; the voucher price is not a ticket price.
-  prices: missing(sources.muzeikoHours),
+  // Regular single-visit table; voucher prices are not used as ticket prices.
+  prices: verified(
+    [
+      {
+        label: { en: "Kids till 2 y.o.", bg: "Деца до 2 г." },
+        audience: "child",
+        conditions: {
+          en: "Published wording; boundary inclusivity is not specified and no eligibility is inferred.",
+          bg: "Публикувана формулировка; включването на границата не е уточнено и не се извежда приложимост.",
+        },
+        price: verified({ status: "free" }, sources.muzeikoPricesValidation),
+      },
+      {
+        label: { en: "Kids 2–18 y.o.", bg: "Деца 2–18 г." },
+        audience: "child",
+        conditions: {
+          en: "Published wording; boundary inclusivity is not specified. No group total or eligibility is inferred.",
+          bg: "Публикувана формулировка; включването на границите не е уточнено. Не се извеждат обща цена или приложимост.",
+        },
+        price: verified(
+          { status: "priced", money: { amount: 6.14, currency: "EUR" } },
+          sources.muzeikoPricesValidation,
+        ),
+      },
+      {
+        label: { en: "Adults above 18 y.o.", bg: "Възрастни над 18 г." },
+        audience: "adult",
+        price: verified(
+          { status: "priced", money: { amount: 6.14, currency: "EUR" } },
+          sources.muzeikoPricesValidation,
+        ),
+      },
+      {
+        label: {
+          en: "University students till 25 y.o. / seniors",
+          bg: "Студенти до 25 г. / пенсионери",
+        },
+        audience: "other",
+        conditions: {
+          en: "A valid document is required; age alone does not establish eligibility.",
+          bg: "Изисква се валиден документ; възрастта сама по себе си не потвърждава приложимост.",
+        },
+        price: verified(
+          { status: "priced", money: { amount: 5.11, currency: "EUR" } },
+          sources.muzeikoPricesValidation,
+        ),
+      },
+      {
+        label: { en: "Happy hour 16:00–18:00", bg: "Happy hour 16:00–18:00" },
+        audience: "other",
+        conditions: {
+          en: "Time-specific published price, not an all-day price. Discounts cannot be combined.",
+          bg: "Публикувана цена за конкретен часови интервал, не целодневна. Отстъпките не се комбинират.",
+        },
+        price: verified(
+          { status: "priced", money: { amount: 5.11, currency: "EUR" } },
+          sources.muzeikoPricesValidation,
+        ),
+      },
+      {
+        label: { en: "People with disabilities", bg: "Хора с увреждания" },
+        audience: "other",
+        conditions: {
+          en: "A document is required; a companion concession applies only where entitlement is documented.",
+          bg: "Изисква се документ; отстъпка за придружител важи само при удостоверено право.",
+        },
+        price: verified({ status: "free" }, sources.muzeikoPricesValidation),
+      },
+    ],
+    sources.muzeikoPricesValidation,
+  ),
   suitability: verified(
     {
       explanation: {
@@ -138,9 +253,9 @@ export const muzeiko: Place = {
         },
       ],
     },
-    sources.muzeikoFaq,
+    sources.muzeikoFaqValidation,
   ),
-  importance: missing(sources.muzeikoFaq),
+  importance: missing(sources.muzeikoFaqValidation),
   rating: noRating,
 };
 
@@ -165,20 +280,29 @@ export const nationalHistoryMuseum: Place = {
           en: "Published accompanying-children category; eligibility for this group is not confirmed. No group total is calculated.",
           bg: "Публикувана категория за посетители с деца; приложимостта за тази група не е потвърдена. Не се изчислява обща цена.",
         },
-        price: verified({ status: "priced", money: { amount: 3, currency: "EUR" } }, sources.historyMuseumReview),
+        price: verified(
+          { status: "priced", money: { amount: 3, currency: "EUR" } },
+          sources.historyMuseumReview,
+        ),
       },
       {
         label: { en: "Accompanying child over 7", bg: "Придружаващо дете над 7 години" },
         audience: "child",
         ageGuidance: {
           minimumAgeYears: 8,
-          description: { en: "Over 7 years (whole-year ages 8 and above)", bg: "Над 7 години (навършени 8 и повече години)" },
+          description: {
+            en: "Over 7 years (whole-year ages 8 and above)",
+            bg: "Над 7 години (навършени 8 и повече години)",
+          },
         },
         conditions: {
           en: "Published for children over 7 accompanying adults; eligibility for this group is not confirmed. No group total is calculated.",
           bg: "Публикувано за деца над 7 години, придружаващи възрастни; приложимостта за тази група не е потвърдена. Не се изчислява обща цена.",
         },
-        price: verified({ status: "priced", money: { amount: 2, currency: "EUR" } }, sources.historyMuseumReview),
+        price: verified(
+          { status: "priced", money: { amount: 2, currency: "EUR" } },
+          sources.historyMuseumReview,
+        ),
       },
     ],
     sources.historyMuseumReview,
@@ -187,7 +311,10 @@ export const nationalHistoryMuseum: Place = {
   importance: {
     status: "unverified",
     value: {
-      rationale: { en: "The country's main national history collection.", bg: "Основната национална историческа сбирка." },
+      rationale: {
+        en: "The country's main national history collection.",
+        bg: "Основната национална историческа сбирка.",
+      },
       signals: ["historically-significant"],
     },
     source: sources.historyMuseum,
@@ -225,7 +352,10 @@ export const boyanaChurch: Place = {
   importance: {
     status: "unverified",
     value: {
-      rationale: { en: "A medieval monument famous for its frescoes.", bg: "Средновековен паметник, известен със стенописите си." },
+      rationale: {
+        en: "A medieval monument famous for its frescoes.",
+        bg: "Средновековен паметник, известен със стенописите си.",
+      },
       signals: ["historically-significant"],
     },
     source: sources.boyanaChurch,
@@ -245,11 +375,11 @@ export const borisovaGradina: Place = {
     bg: "Между Орлов мост и стадион „Васил Левски“, София",
   },
   location: { latitude: 42.680164, longitude: 23.342171 },
-  visitDurationMinutes: missing(sources.borisovaGradina),
-  openingHours: missing(sources.borisovaGradina),
-  prices: missing(sources.borisovaGradina),
-  suitability: missing(sources.borisovaGradina),
-  importance: missing(sources.borisovaGradina),
+  visitDurationMinutes: missing(sources.borisovaGradinaValidation),
+  openingHours: missing(sources.borisovaGradinaValidation),
+  prices: missing(sources.borisovaGradinaValidation),
+  suitability: missing(sources.borisovaGradinaValidation),
+  importance: missing(sources.borisovaGradinaValidation),
   rating: noRating,
 };
 
@@ -264,20 +394,29 @@ export const sofiaPlaces: Place[] = [
 ];
 
 /** Source-backed restrictions that the existing OpeningHours type cannot express.
- * Weekly hours above describe the November sample, not a year-round schedule.
+ * Frozen-order venue hours were checked for the January validation; out-of-order venues retain earlier checks.
  * These are facts only: no admission, holiday, or itinerary behavior is implemented.
  */
 export const venueVisitConditions: Partial<Record<string, SourcedInformation<LocalizedText>>> = {
-  "earth-and-man-museum": verified({
-    en: "Open daily 10:00–18:00 except Christmas, New Year and Easter. Family ticket is for parents with children; group eligibility is unconfirmed.",
-    bg: "Отворен всеки ден 10:00–18:00, с изключение на Коледа, Нова година и Великден. Семейният билет е за родители с деца; приложимостта за групата не е потвърдена.",
-  }, sources.earthAndManReview),
-  "national-history-museum": verified({
-    en: "Monday–Sunday. Winter (1 October–31 March): 09:30–18:00, ticket office until 17:15. Summer (1 April–30 September): 09:30–19:00, ticket office until 18:15. Closed 1 January, Orthodox Easter Sunday, 24 and 25 December.",
-    bg: "Понеделник–неделя. Зима (1 октомври–31 март): 09:30–18:00, каса до 17:15. Лято (1 април–30 септември): 09:30–19:00, каса до 18:15. Затворен на 1 януари, Великден (неделя), 24 и 25 декември.",
-  }, sources.historyMuseumReview),
-  "boyana-church": verified({
-    en: "Monday–Sunday. Winter (1 November–31 March): 09:00–17:30, ticket office until 17:20; summer (1 April–31 October): 09:30–18:00, ticket office until 17:50. Closed 1 January, Orthodox Easter Sunday, 24 and 25 December. At most 9 visitors inside; medieval interior access is limited to 10 minutes, not the total visit. Individual visits use the published slots; small groups up to 5 may visit with or without reservation, while organized groups need a confirmed reservation. Check slot availability with the venue.",
-    bg: "Понеделник–неделя. Зима (1 ноември–31 март): 09:00–17:30, каса до 17:20; лято (1 април–31 октомври): 09:30–18:00, каса до 17:50. Затворена на 1 януари, Великден (неделя), 24 и 25 декември. До 9 посетители вътре; престоят в средновековната част е до 10 минути, не цялото посещение. Индивидуалните посещения са в публикуваните часове; малки групи до 5 души могат да посетят със или без резервация, а организираните групи се нуждаят от потвърдена резервация. Свободните часове се проверяват с музея.",
-  }, sources.boyanaChurchReview),
+  "earth-and-man-museum": verified(
+    {
+      en: "Open daily 10:00–18:00 except Christmas, New Year and Easter. Family ticket is for parents with children; group eligibility is unconfirmed.",
+      bg: "Отворен всеки ден 10:00–18:00, с изключение на Коледа, Нова година и Великден. Семейният билет е за родители с деца; приложимостта за групата не е потвърдена.",
+    },
+    sources.earthAndManValidation,
+  ),
+  "national-history-museum": verified(
+    {
+      en: "Monday–Sunday. Winter (1 October–31 March): 09:30–18:00, ticket office until 17:15. Summer (1 April–30 September): 09:30–19:00, ticket office until 18:15. Closed 1 January, Orthodox Easter Sunday, 24 and 25 December.",
+      bg: "Понеделник–неделя. Зима (1 октомври–31 март): 09:30–18:00, каса до 17:15. Лято (1 април–30 септември): 09:30–19:00, каса до 18:15. Затворен на 1 януари, Великден (неделя), 24 и 25 декември.",
+    },
+    sources.historyMuseumReview,
+  ),
+  "boyana-church": verified(
+    {
+      en: "Monday–Sunday. Winter (1 November–31 March): 09:00–17:30, ticket office until 17:20; summer (1 April–31 October): 09:30–18:00, ticket office until 17:50. Closed 1 January, Orthodox Easter Sunday, 24 and 25 December. At most 9 visitors inside; medieval interior access is limited to 10 minutes, not the total visit. Individual visits use the published slots; small groups up to 5 may visit with or without reservation, while organized groups need a confirmed reservation. Check slot availability with the venue.",
+      bg: "Понеделник–неделя. Зима (1 ноември–31 март): 09:00–17:30, каса до 17:20; лято (1 април–31 октомври): 09:30–18:00, каса до 17:50. Затворена на 1 януари, Великден (неделя), 24 и 25 декември. До 9 посетители вътре; престоят в средновековната част е до 10 минути, не цялото посещение. Индивидуалните посещения са в публикуваните часове; малки групи до 5 души могат да посетят със или без резервация, а организираните групи се нуждаят от потвърдена резервация. Свободните часове се проверяват с музея.",
+    },
+    sources.boyanaChurchReview,
+  ),
 };
