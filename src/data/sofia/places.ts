@@ -85,7 +85,14 @@ export const earthAndManMuseum: Place = {
   location: { latitude: 42.680157, longitude: 23.3208446 },
   visitDurationMinutes: missing(sources.earthAndManValidation),
   // Published daily hours; holiday names are not expanded into invented dates.
-  openingHours: verified(everyDay(open("10:00", "18:00")), sources.earthAndManValidation),
+  // 2027-01-16 is listed as unknown: the source does not confirm opening on that date.
+  openingHours: verified(
+    {
+      ...everyDay(open("10:00", "18:00")),
+      dateExceptions: [{ date: "2027-01-16", hours: { status: "unknown" } }],
+    },
+    sources.earthAndManValidation,
+  ),
   prices: verified(
     [
       {
@@ -163,7 +170,8 @@ export const muzeiko: Place = {
         saturday: open("10:00", "18:00"),
         sunday: open("10:00", "18:00"),
       },
-      dateExceptions: [],
+      // 2027-01-16 is listed as unknown: the 2026 holiday list does not confirm that date.
+      dateExceptions: [{ date: "2027-01-16", hours: { status: "unknown" } }],
     },
     sources.muzeikoHoursValidation,
   ),
